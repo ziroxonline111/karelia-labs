@@ -30,7 +30,7 @@
 <div class="pband"><div class="wrap pband-inner"><a class="pband-name" href="/karelia-labs/products/karelia-trash/"><img class="logo" src="/karelia-labs/assets/products/karelia-trash.svg" alt="" width="144" height="144"><span class="t">Karelia Trash</span></a><span class="pband-sub">A trash bin for the Statamic Control Panel</span></div></div><nav class="tabs" aria-label="Karelia Trash"><div class="wrap"><ul><li><a href="/karelia-labs/products/karelia-trash/">Overview</a></li><li><a href="/karelia-labs/products/karelia-trash/docs/" aria-current="page">Documentation</a></li><li><a href="/karelia-labs/products/karelia-trash/support/">Support</a></li><li><a href="/karelia-labs/products/karelia-trash/security/">Security</a></li><li><a href="/karelia-labs/products/karelia-trash/privacy/">Privacy</a></li><li><a href="/karelia-labs/products/karelia-trash/eula/">EULA</a></li></ul></div></nav>
 <div class="wrap page-head"><h1>Documentation</h1><p class="lead">Getting started, features and limits of Karelia Trash.</p></div>
 
-<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#what-goes-to-the-trash">What goes to the trash</a></li><li><a href="#restore-something">Restore something</a></li><li><a href="#delete-for-good">Delete for good</a></li><li><a href="#settings">Settings</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#dashboard-widget">Dashboard widget</a></li><li><a href="#command-line">Command line</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
+<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#what-goes-to-the-trash">What goes to the trash</a></li><li><a href="#restore-something">Restore something</a></li><li><a href="#delete-for-good">Delete for good</a></li><li><a href="#settings">Settings</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#your-own-permission-rules-for-developers">Your own permission rules (for developers)</a></li><li><a href="#events-for-developers">Events (for developers)</a></li><li><a href="#dashboard-widget">Dashboard widget</a></li><li><a href="#command-line">Command line</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
 <ul>
 <li>Statamic 6.20 or later, on PHP 8.3 or later.</li>
 <li>Composer on the server or in your deployment.</li>
@@ -73,7 +73,42 @@
 <h2 id="permissions">Permissions</h2>
 <p>Under <strong>Users → Roles</strong> there is a new <strong>Trash</strong> group.</p>
 <div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Permission</th><th scope="col">Lets the user</th></tr></thead><tbody><tr><td data-label="Permission">View the trash</td><td data-label="Lets the user">Open the trash. They only see items they could view before, for example entries in collections they have view access to</td></tr><tr><td data-label="Permission">Restore items</td><td data-label="Lets the user">Restore. Also needs the right to create that kind of item, such as <code>create blog entries</code> or <code>configure globals</code></td></tr><tr><td data-label="Permission">Delete items forever and empty the trash</td><td data-label="Lets the user">Use <strong>Delete Forever</strong> and <strong>Empty Trash</strong></td></tr></tbody></table></div>
-<p>Super admins can do everything. Only a super admin can restore a super admin.</p>
+<p>Super admins can do everything. Only a super admin can restore a super admin. Restoring a translation also brings back its original from the trash, but only if the user may restore the original too.</p>
+<h2 id="your-own-permission-rules-for-developers">Your own permission rules (for developers)</h2>
+<p>The built-in rules work per collection, taxonomy, asset container, form and global set. If your app needs rules per item, for example by a category field or an asset folder, swap in your own subclass of a trash type:</p>
+<pre tabindex="0"><code class="language-php">namespace App\Trash;
+
+use KareliaLabs\Trash\TrashItem;
+use KareliaLabs\Trash\Types\EntryType;
+use Statamic\Contracts\Auth\User;
+
+class CategoryEntryType extends EntryType
+{
+    // Kept with the item when the entry is deleted.
+    public function captureExtraMeta(object $entry, TrashItem $item): array
+    {
+        return [&#39;category&#39; =&gt; $entry-&gt;value(&#39;category&#39;)];
+    }
+
+    public function canView(User $user, TrashItem $item): bool
+    {
+        return parent::canView($user, $item)
+            &amp;&amp; ($user-&gt;isSuper() || in_array($item-&gt;extra(&#39;category&#39;), (array) $user-&gt;get(&#39;categories&#39;), true));
+    }
+}
+</code></pre>
+<p>Then bind it in a service provider, for example in <code>register()</code> of <code>App\Providers\AppServiceProvider</code>:</p>
+<pre tabindex="0"><code class="language-php">$this-&gt;app-&gt;bind(\KareliaLabs\Trash\Types\EntryType::class, \App\Trash\CategoryEntryType::class);
+</code></pre>
+<ul>
+<li>Every type can be swapped like this: <code>EntryType</code>, <code>TermType</code>, <code>AssetType</code>, <code>GlobalSetType</code>, <code>SubmissionType</code> and <code>UserType</code>. Leave <code>key()</code> and <code>setting()</code> as they are.</li>
+<li><code>canView()</code> decides what shows up in the trash, the preview and the dashboard widget. Restoring and deleting forever are only offered for items the user can view, so one <code>canView()</code> rule covers all three. Override <code>canRestore()</code> or <code>canPurge()</code> for separate rules.</li>
+<li>The listing calls <code>canView()</code> for every item using only the trash index, so base it on <code>scope</code>, <code>site</code>, <code>reference</code> and <code>extra()</code>, not on <code>payload</code>.</li>
+<li><code>captureExtraMeta()</code> runs when something is deleted, and what it returns is stored in the index. Keep it small: a few handles or ids. Items that were already in the trash have no extra details, so <code>extra()</code> returns <code>null</code> for them.</li>
+<li>If <code>captureExtraMeta()</code> throws, the item is still kept, without the extra details, and a warning is logged.</li>
+</ul>
+<h2 id="events-for-developers">Events (for developers)</h2>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Event</th><th scope="col">Fired when</th></tr></thead><tbody><tr><td data-label="Event"><code>KareliaLabs\Trash\Events\ItemTrashed</code></td><td data-label="Fired when">A copy of something deleted was kept (<code>$event-&gt;item</code>). A failing listener is logged and never stops the deletion</td></tr><tr><td data-label="Event"><code>KareliaLabs\Trash\Events\ItemRestored</code></td><td data-label="Fired when">An item was put back (<code>$event-&gt;item</code>, <code>$event-&gt;result</code>)</td></tr><tr><td data-label="Event"><code>KareliaLabs\Trash\Events\ItemPurged</code></td><td data-label="Fired when">An item was deleted for good: <em>Delete Forever</em>, <em>Empty Trash</em>, the purge command or expiry (<code>$event-&gt;item</code>)</td></tr></tbody></table></div>
 <h2 id="dashboard-widget">Dashboard widget</h2>
 <p>To show the latest deletions on the dashboard, add the widget to <code>config/statamic/cp.php</code>:</p>
 <pre tabindex="0"><code class="language-php">&#39;widgets&#39; =&gt; [
@@ -104,7 +139,7 @@ php please trash:purge --rebuild-index
 <p>The stored items stay in the trash folder (<code>storage/app/private/statamic-trash</code> by default) until you delete it.</p>
 <h2 id="need-help">Need help?</h2>
 <p>See the <a href="/karelia-labs/products/karelia-trash/support/">support page</a>, or write to the support address there with your Statamic version and the addon version.</p>
-</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#what-goes-to-the-trash">What goes to the trash</a></li><li><a href="#restore-something">Restore something</a></li><li><a href="#delete-for-good">Delete for good</a></li><li><a href="#settings">Settings</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#dashboard-widget">Dashboard widget</a></li><li><a href="#command-line">Command line</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></aside></div>
+</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#what-goes-to-the-trash">What goes to the trash</a></li><li><a href="#restore-something">Restore something</a></li><li><a href="#delete-for-good">Delete for good</a></li><li><a href="#settings">Settings</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#your-own-permission-rules-for-developers">Your own permission rules (for developers)</a></li><li><a href="#events-for-developers">Events (for developers)</a></li><li><a href="#dashboard-widget">Dashboard widget</a></li><li><a href="#command-line">Command line</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></aside></div>
 </main>
 <footer class="site-footer"><div class="wrap footer-grid">
 <div class="footer-brand"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture><p>Apps for Confluence, Jira, Flarum and Statamic, built to run inside the platform you already use.</p></div>
