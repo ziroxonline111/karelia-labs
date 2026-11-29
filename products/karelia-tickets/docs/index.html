@@ -30,7 +30,7 @@
 <div class="pband"><div class="wrap pband-inner"><a class="pband-name" href="/karelia-labs/products/karelia-tickets/"><img class="logo" src="/karelia-labs/assets/products/karelia-tickets.svg" alt="" width="144" height="144"><span class="t">Karelia Tickets</span></a><span class="pband-sub">Sell event tickets from Statamic with Stripe</span></div></div><nav class="tabs" aria-label="Karelia Tickets"><div class="wrap"><ul><li><a href="/karelia-labs/products/karelia-tickets/">Overview</a></li><li><a href="/karelia-labs/products/karelia-tickets/docs/" aria-current="page">Documentation</a></li><li><a href="/karelia-labs/products/karelia-tickets/support/">Support</a></li><li><a href="/karelia-labs/products/karelia-tickets/security/">Security</a></li><li><a href="/karelia-labs/products/karelia-tickets/privacy/">Privacy</a></li><li><a href="/karelia-labs/products/karelia-tickets/eula/">EULA</a></li></ul></div></nav>
 <div class="wrap page-head"><h1>Documentation</h1><p class="lead">Getting started, features and limits of Karelia Tickets.</p></div>
 
-<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#setup">Setup</a></li><li><a href="#how-a-purchase-works">How a purchase works</a></li><li><a href="#at-the-door">At the door</a></li><li><a href="#refunds-and-free-tickets">Refunds and free tickets</a></li><li><a href="#where-orders-are-kept">Where orders are kept</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#good-to-know">Good to know</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
+<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#setup">Setup</a></li><li><a href="#how-a-purchase-works">How a purchase works</a></li><li><a href="#at-the-door">At the door</a></li><li><a href="#refunds-and-free-tickets">Refunds and free tickets</a></li><li><a href="#languages">Languages</a></li><li><a href="#where-orders-are-kept">Where orders are kept</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#good-to-know">Good to know</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
 <ul>
 <li>Statamic 6.20 or later, on PHP 8.3 or later.</li>
 <li>Composer on the server or in your deployment.</li>
@@ -108,7 +108,7 @@ KARELIA_TICKETS_CURRENCY=EUR
 <li>Stripe sends them back to their ticket page and calls the webhook. Whichever comes first issues the tickets; the other changes nothing.</li>
 <li>They get an email with the ticket codes, a link to the ticket page with the QR codes, and the event as a calendar file.</li>
 </ol>
-<p>If they go back from Stripe without paying, the order is cancelled, the Stripe session is closed and the tickets go back on sale. Free tickets skip Stripe and are issued straight away.</p>
+<p>If they go back from Stripe without paying, the order is cancelled, the Stripe session is closed and the tickets go back on sale. If they come back with the browser&#39;s back button and start again in the same browser, their new order replaces their own earlier one, so they are never blocked by tickets they hold themselves. Free tickets skip Stripe and are issued straight away.</p>
 <h2 id="at-the-door">At the door</h2>
 <p>Open <strong>Tools → Check-in</strong> on a phone, choose the event and press <strong>Scan with camera</strong>, or type the code. Codes are 8 letters and digits without look-alikes (no 0/O, 1/I/L), and dashes, spaces and lower case are fine. Each ticket gets in once; <strong>Undo</strong> reverses a check-in. Several people can check in at the same time.</p>
 <p>Give door staff a role with only the <strong>Check in attendees</strong> permission: they see the check-in page and the name on each scanned ticket, not your sales or the attendee list.</p>
@@ -120,8 +120,16 @@ KARELIA_TICKETS_CURRENCY=EUR
 <li><strong>Cancel tickets</strong> for free orders.</li>
 </ul>
 <p><strong>Add free tickets</strong> issues tickets for guests, press or staff without payment, optionally by email. They count towards the number available.</p>
+<h2 id="languages">Languages</h2>
+<p>The ticket form, the ticket page, the email and the calendar file come in the language of the event page: English, Swedish, German, French, Dutch, Spanish, Danish, Norwegian (Bokmål) and Finnish. A language with a region, such as Swiss German, gets its language, and a Norwegian site set up as <code>no</code> or <code>nn</code> gets Bokmål. Other languages get English. On a multi-site, a buyer on your Swedish page gets Swedish, also in the email that Stripe&#39;s webhook triggers. These texts are Karelia Tickets&#39; own and do not change the Control Panel&#39;s. To change a line, or to add a language, put it in your site&#39;s own <code>lang/&lt;locale&gt;.json</code> with the English line as the key:</p>
+<pre tabindex="0"><code class="language-json">{
+    &quot;Get tickets&quot;: &quot;Boka nu&quot;
+}
+</code></pre>
+<p>The Control Panel pages are in English. The answers at check-in, and the messages when a refund or cancellation is not allowed, follow the language chosen for the Control Panel, when it is one of the languages above.</p>
 <h2 id="where-orders-are-kept">Where orders are kept</h2>
 <p>Orders are JSON files in <code>storage/statamic/karelia-tickets/orders</code>, one per order, outside git. They hold the buyer&#39;s name and email address, the tickets and the Stripe payment ID. No card details ever reach your site. Back up the storage folder with the rest of your site.</p>
+<p>Next to them, <code>index/</code> holds small lookup files so a check-in or a payment finds its order straight away, however many orders there are. It is built from the orders by itself; to build it in one go (for example right after updating a big site from 1.0, or after copying order files in by hand), run <code>php please tickets:index</code>.</p>
 <h2 id="configuration">Configuration</h2>
 <p>Publish the config file to change the defaults:</p>
 <pre tabindex="0"><code class="language-bash">php artisan vendor:publish --tag=statamic-tickets-config
@@ -142,8 +150,10 @@ KARELIA_TICKETS_CURRENCY=EUR
 <li>The price you set is what the buyer pays. Karelia Tickets does not add tax on top.</li>
 <li>Camera scanning needs HTTPS (or localhost) and permission for the camera. Typing the code always works.</li>
 <li>On sites with several servers, use a shared cache store (Redis, database) so the locks that stop overselling are shared too.</li>
+<li>Each purchase reads the orders of that one event, which is quick up to a few thousand orders per event. Check-ins and payments stay instant at any size.</li>
+<li>On a multi-site, every translation of an event sells from the same tickets, and the Control Panel shows the event once with all its orders.</li>
 </ul>
-</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#setup">Setup</a></li><li><a href="#how-a-purchase-works">How a purchase works</a></li><li><a href="#at-the-door">At the door</a></li><li><a href="#refunds-and-free-tickets">Refunds and free tickets</a></li><li><a href="#where-orders-are-kept">Where orders are kept</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#good-to-know">Good to know</a></li></ol></aside></div>
+</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#setup">Setup</a></li><li><a href="#how-a-purchase-works">How a purchase works</a></li><li><a href="#at-the-door">At the door</a></li><li><a href="#refunds-and-free-tickets">Refunds and free tickets</a></li><li><a href="#languages">Languages</a></li><li><a href="#where-orders-are-kept">Where orders are kept</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#good-to-know">Good to know</a></li></ol></aside></div>
 </main>
 <footer class="site-footer"><div class="wrap footer-grid">
 <div class="footer-brand"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture><p>Apps for Confluence, Jira, Flarum and Statamic, built to run inside the platform you already use.</p></div>
