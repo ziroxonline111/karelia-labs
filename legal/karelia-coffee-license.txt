@@ -1,0 +1,20 @@
+Karelia Coffee - License
+
+Copyright (c) 2026 Karelia Labs. All rights reserved, except as granted below.
+
+1. License. Karelia Coffee is a paid theme collection for JetBrains IDEs. A license lets one person install and use
+   its themes, editor color schemes, icons and pictures on all of their own computers while the license is active.
+   Licenses are sold per user through JetBrains Marketplace, and the Marketplace terms apply to the purchase and to
+   the subscription.
+
+2. Not allowed. You may not resell, share, publish or redistribute Karelia Coffee, its theme files, color schemes,
+   icons or pictures, or a changed version of them, in whole or in part, and you may not remove or bypass the
+   license check. This does not limit what the law or a third-party license allows you to do.
+
+3. No warranty. Karelia Coffee is provided "as is", without warranty of any kind. To the extent the law allows,
+   Karelia Labs is not liable for any damages arising from its use.
+
+4. Third parties. Third-party material keeps its own license terms. "JetBrains", "IntelliJ IDEA" and other product
+   names are used only to describe compatibility. Karelia Coffee is not affiliated with or endorsed by their owners.
+
+Support: support@karelialabs.com
