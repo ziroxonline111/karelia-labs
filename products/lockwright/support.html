@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help and Support – Lockwright</title>
+<meta name="description" content="Answers for Lockwright: forgotten password, recovery key, Controlled folder access, antivirus blocks, OneDrive files, moving locked folders to another PC.">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/lockwright/support.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Help and Support – Lockwright">
+<meta property="og:description" content="Answers for Lockwright: forgotten password, recovery key, Controlled folder access, antivirus blocks, OneDrive files, moving locked folders to another PC.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/lockwright/support.html">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/products/lockwright/img/og-image.png">
+<style>:root{--blue:#2A64AA;--ink:#1b1f24;--muted:#5b6573;--bg:#f6f7f9;--line:#e3e7ec}
+@media (prefers-color-scheme:dark){:root{--ink:#e9edf2;--muted:#a9b3bf;--bg:#14181d;--line:#2c343d;--blue:#7AAAE0}}
+body{margin:0;font:17px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}main{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+nav{max-width:760px;margin:0 auto;padding:20px 20px 0;display:flex;gap:10px;align-items:center;font-weight:600}
+nav img{width:32px;height:32px}h1{font-size:32px;margin:8px 0 16px}h2{font-size:22px;margin:28px 0 8px}
+code{background:rgba(42,100,170,.1);padding:1px 5px;border-radius:4px}
+footer{max-width:760px;margin:0 auto;padding:20px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}</style>
+</head>
+<body>
+<nav><img src="img/logo.png" alt="" width="32" height="32"><a href="./">Lockwright</a></nav>
+<main>
+<h1>Lockwright Support</h1>
+<p>Email: <a href="mailto:support@karelialabs.com">support@karelialabs.com</a> (answers in English, Swedish or German, usually within two working days). Please include your Lockwright version (Settings &gt; About) and Windows version. <strong>Never send your password or recovery key.</strong> We will never ask for them.</p>
+<h2>Frequently asked questions</h2>
+<p><strong>I forgot my password.</strong> Open Settings &gt; "Forgot the password? Reset it with the recovery key". Enter the recovery key you saved or printed when you set up Lockwright and choose a new password. You can also unlock a single folder with the recovery key: click Unlock, then "Use the recovery key instead".</p>
+<p><strong>I lost both my password and my recovery key.</strong> Then the files cannot be opened, by anyone, including us. That is what makes the encryption real. Keep the recovery key somewhere safe, away from the PC (printed, or on a USB stick in a drawer).</p>
+<p><strong>Windows Security says "Unauthorized changes blocked", or Lockwright says Windows blocked it.</strong> Controlled folder access (ransomware protection) protects folders such as Documents and Pictures. Open Windows Security &gt; Virus &amp; threat protection &gt; Ransomware protection &gt; Manage ransomware protection &gt; Allow an app through Controlled folder access &gt; Add an allowed app &gt; Recently blocked apps, and allow Lockwright. Then try again. Lockwright checks this before it changes anything, so your files were not touched.</p>
+<p><strong>My antivirus blocked a file.</strong> Nothing was changed. Allow Lockwright in your antivirus, or move that file out of the folder, then try again.</p>
+<p><strong>"Some files are open in another program."</strong> Close the programs that use those files (for example Word, a photo viewer or a sync app) and try again.</p>
+<p><strong>"Not enough free space."</strong> Lockwright keeps your originals until every encrypted copy has been checked, so it needs about as much free space as the folder is large. Free up space or lock a smaller folder.</p>
+<p><strong>My PC crashed or lost power while Lockwright was working.</strong> Start Lockwright again. It finishes or undoes the interrupted work automatically. If it needs your password, the folder shows "Needs attention" and a Finish button.</p>
+<p><strong>What is the hidden <code>.lockwright</code> folder and the "LOCKED" text file?</strong> They belong to the locked folder: the encrypted files and the information needed to unlock them. Do not delete or edit them. The text file explains what the folder is if someone opens it without Lockwright.</p>
+<p><strong>Can I copy a locked folder to a USB stick or another PC?</strong> Yes. Copy the whole folder, including the hidden <code>.lockwright</code> folder (turn on "Hidden items" in File Explorer). On the other PC, install Lockwright, choose "Add a locked folder" and unlock it with your password or recovery key.</p>
+<p><strong>I reinstalled Windows or Lockwright. Where are my folders?</strong> Locked folders stay encrypted where they are. Choose "Add a locked folder" in Lockwright, pick the folder and unlock it with the password you used when it was locked, or with your recovery key.</p>
+<p><strong>OneDrive: "files are online-only".</strong> Lockwright can download them first and encrypt them too, or leave them as they are (not encrypted). Lockwright never encrypts placeholders it cannot read.</p>
+<p><strong>Why can I not lock my whole drive, Windows, Program Files or my user folder?</strong> Encrypting those could stop Windows or your apps from working. Lockwright only locks ordinary folders.</p>
+<p><strong>Is Lockwright a backup?</strong> No. Keep backups of important files. If a disk fails, encryption does not help you get files back.</p>
+<p><strong>Refunds for Lockwright Pro.</strong> Purchases are handled by the Microsoft Store. Request a refund through your Microsoft account (<a href="https://account.microsoft.com/billing/orders">https://account.microsoft.com/billing/orders</a>) according to Microsoft's policy.</p>
+</main>
+<footer>© 2026 Karelia Labs · <a href="./">Lockwright</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></footer>
+</body>
+</html>

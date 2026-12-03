@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support | Server Security &amp; Update Status for Odoo</title>
+<meta name="description" content="Get help with the Server Security & Update Status Odoo module: installation, checks, scores, online checks and the weekly email. Odoo 17, 18, 19 and 20.">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/server-security-status/support.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Support: Server Security & Update Status">
+<meta property="og:description" content="Installation, answers to common questions and how to contact support.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/server-security-status/support.html">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/products/server-security-status/img/banner.png">
+<link rel="icon" type="image/png" href="img/icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+ {"@type": "Question", "name": "Why does a fresh Odoo server fail several checks?",
+  "acceptedAnswer": {"@type": "Answer", "text": "Odoo's defaults suit development: the database manager is on, the master password is admin, workers is 0 and dbfilter is empty. Each finding shows the setting to change."}},
+ {"@type": "Question", "name": "Why is the build age shown as an estimate?",
+  "acceptedAnswer": {"@type": "Answer", "text": "When Odoo was not installed from the official Docker image, a Debian package, a Python package or a git checkout, the module falls back to the file date of odoo/release.py."}},
+ {"@type": "Question", "name": "Why does the advisories check say Info and not Pass?",
+  "acceptedAnswer": {"@type": "Answer", "text": "Odoo publishes advisories publicly weeks after Enterprise customers receive them, and not every fix gets one. No public advisory is not proof that your build has no known issue."}}
+]}
+</script>
+<style>
+body { margin: 0; font: 17px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1f2933; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+a { color: #24548a; }
+h1 { font-size: 32px; line-height: 1.2; }
+h2 { font-size: 22px; margin-top: 32px; }
+code { background: #f1f4f8; padding: 1px 5px; border-radius: 4px; font-size: 15px; overflow-wrap: anywhere; }
+.box { background: #eef3f9; border-radius: 10px; padding: 16px 20px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<p><a href="index.html">&larr; Server Security &amp; Update Status</a></p>
+<h1>Support</h1>
+<div class="box">
+  <p><b>Email:</b> <a href="mailto:support@karelialabs.com">support@karelialabs.com</a><br>
+  Please include your Odoo version (17.0, 18.0, 19.0 or 20.0), Community or Enterprise, how you host Odoo (Docker,
+  package, source, Odoo.sh), and a screenshot of the dashboard or the error. Never send passwords or your
+  configuration file's <code>admin_passwd</code>.</p>
+  <p>We answer on working days, usually within two of them. Bug fixes are free for every supported version.</p>
+</div>
+
+<h2>Installation</h2>
+<ol>
+  <li>Buy and download the module for your Odoo version from the Odoo Apps Store.</li>
+  <li>Copy the folder <code>server_security_status</code> into your addons path and restart Odoo.</li>
+  <li>Apps &gt; Update Apps List, search "Server Security", install.</li>
+  <li>Open the <b>Security Status</b> app (Settings administrators only). The first scan runs automatically.</li>
+  <li>Optional: Settings &gt; Security Status to turn on online update checks and the weekly email.</li>
+</ol>
+
+<h2>Common questions</h2>
+<p><b>Why does a fresh Odoo server fail several checks?</b> Odoo's defaults suit development: the database manager is
+  on, the master password is <code>admin</code>, <code>workers</code> is 0 and <code>dbfilter</code> is empty. Each
+  finding shows the setting to change and links to the Odoo documentation of your version.</p>
+<p><b>I changed odoo.conf but the result did not change.</b> Restart the Odoo server, then press "Run scan now".</p>
+<p><b>Why is the build age an estimate?</b> When Odoo was not installed from the official Docker image, a Debian
+  package, a Python package or a git checkout, the module falls back to the file date of
+  <code>odoo/release.py</code>.</p>
+<p><b>Why does the advisories check say Info and not Pass?</b> Odoo publishes advisories publicly weeks after
+  Enterprise customers receive them, and not every fix gets one. "No public advisory" is not proof that your build
+  has no known issue; staying on a current build is.</p>
+<p><b>Odoo.sh?</b> Supported. Odoo.sh manages workers and the proxy, so those checks show Info.</p>
+<p><b>Odoo Online?</b> Not possible: Odoo Online cannot install third-party modules with Python code.</p>
+<p><b>Does the module change anything?</b> No. It only reads, and it never downloads or runs code.</p>
+
+<p><a href="privacy.html">Privacy policy</a></p>
+</main>
+</body>
+</html>
