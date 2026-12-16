@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | Server Security &amp; Update Status for Odoo</title>
+<meta name="description" content="What the Server Security & Update Status Odoo module reads, what it sends (nothing unless you opt in) and what this website collects.">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/server-security-status/privacy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Privacy policy: Server Security & Update Status">
+<meta property="og:description" content="No telemetry. Optional online checks read two public pages and send nothing about your database.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/server-security-status/privacy.html">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/products/server-security-status/img/banner.png">
+<link rel="icon" type="image/png" href="img/icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy policy: Server Security & Update Status",
+ "url": "https://ziroxonline111.github.io/karelia-labs/products/server-security-status/privacy.html", "dateModified": "2026-12-02",
+ "publisher": {"@type": "Organization", "name": "Karelia Labs", "url": "https://karelialabs.com"}}
+</script>
+<style>
+body { margin: 0; font: 17px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1f2933; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+a { color: #24548a; }
+h1 { font-size: 32px; line-height: 1.2; }
+h2 { font-size: 22px; margin-top: 32px; }
+code { background: #f1f4f8; padding: 1px 5px; border-radius: 4px; font-size: 15px; overflow-wrap: anywhere; }
+.muted { color: #52606d; font-size: 15px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<p><a href="index.html">&larr; Server Security &amp; Update Status</a></p>
+<h1>Privacy policy</h1>
+<p class="muted">Last updated: 2 December 2026. Applies to the Odoo module <code>server_security_status</code>
+  (all versions) and to this website.</p>
+
+<h2>The module collects no data for us</h2>
+<p>The module has no telemetry, no usage statistics, no licence check and no "phone home". Karelia Labs receives
+  nothing from your Odoo server.</p>
+
+<h2>What the module reads on your server</h2>
+<p>To run its checks the module reads, on your own server: the Odoo server configuration (for example
+  <code>list_db</code>, <code>dbfilter</code>, <code>workers</code>, <code>proxy_mode</code>), the Odoo version and the
+  date of the build, the PostgreSQL version, settings stored in the database, the list of installed modules, outgoing
+  mail server settings, and which internal users are administrators or use two-factor authentication. It checks
+  whether administrators use <code>admin</code> or their own login as password by comparing against the stored hash;
+  passwords are never stored or displayed. The master password is never stored or displayed either: only whether it
+  is empty, the default, plain text or hashed.</p>
+<p>Scan results are stored in your Odoo database, visible only to Settings administrators, and the 60 most recent
+  scans are kept.</p>
+
+<h2>Optional online update checks</h2>
+<p>Off by default. When a Settings administrator turns them on, each scan sends two HTTPS GET requests:</p>
+<ul>
+  <li><code>https://nightly.odoo.com/&lt;version&gt;/nightly/src/</code>, Odoo's public list of nightly builds, operated
+    by Odoo S.A.;</li>
+  <li><code>https://api.github.com/repos/odoo/odoo/issues?labels=Security&amp;state=all&amp;per_page=100</code>, Odoo's
+    public security advisories on GitHub, operated by GitHub, Inc.</li>
+</ul>
+<p>The requests contain no information about your database, users or configuration. Like every web request they
+  reveal your server's IP address and the user agent <code>Odoo-Server-Security-Status/1.0</code> to those services,
+  whose own privacy policies apply. No code is downloaded or run.</p>
+
+<h2>Weekly email</h2>
+<p>Off by default. When turned on, your Odoo server emails the scan summary to its own Settings administrators through
+  your own outgoing mail server. Karelia Labs is not involved.</p>
+
+<h2>This website</h2>
+<p>This page is a static website without cookies, analytics or tracking scripts. Our hosting provider may keep
+  standard server logs (IP address, time, page) for security and operations.</p>
+
+<h2>Support requests</h2>
+<p>If you email <a href="mailto:support@karelialabs.com">support@karelialabs.com</a>, we use your message and email
+  address only to answer you, and delete them when they are no longer needed for that purpose.</p>
+
+<h2>Contact</h2>
+<p>Karelia Labs, <a href="mailto:support@karelialabs.com">support@karelialabs.com</a>.</p>
+</main>
+</body>
+</html>
