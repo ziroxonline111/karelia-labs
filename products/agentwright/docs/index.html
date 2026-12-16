@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentwright documentation | Karelia Labs</title>
+<meta name="description" content="Getting started with Agentwright, how its features work and what its limits are.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D0208" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F6F3" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/agentwright/docs/">
+<link rel="icon" href="/karelia-labs/favicon.ico" sizes="48x48">
+<link rel="icon" href="/karelia-labs/assets/logo/icon-dark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/karelia-labs/assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/karelia-labs/assets/site-8b71698148.css">
+<meta property="og:site_name" content="Karelia Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agentwright documentation | Karelia Labs">
+<meta property="og:description" content="Getting started with Agentwright, how its features work and what its limits are.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/agentwright/docs/">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/assets/og.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/karelia-labs/" aria-label="Karelia Labs, home"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture></a><nav class="nav" aria-label="Main"><a href="/karelia-labs/products/" aria-current="page">Products</a><a href="/karelia-labs/support/">Support</a><a href="/karelia-labs/security/">Security</a><a href="/karelia-labs/legal/">Legal</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div class="pband"><div class="wrap pband-inner"><a class="pband-name" href="/karelia-labs/products/agentwright/"><img class="logo" src="/karelia-labs/assets/products/agentwright.svg" alt="" width="144" height="144"><span class="t">Agentwright</span></a><span class="pband-sub">An activity log and workflow guard for AI agents and automation in Jira</span></div></div><nav class="tabs" aria-label="Agentwright"><div class="wrap"><ul><li><a href="/karelia-labs/products/agentwright/">Overview</a></li><li><a href="/karelia-labs/products/agentwright/docs/" aria-current="page">Documentation</a></li><li><a href="/karelia-labs/products/agentwright/support/">Support</a></li><li><a href="/karelia-labs/products/agentwright/security/">Security</a></li><li><a href="/karelia-labs/products/agentwright/privacy/">Privacy</a></li><li><a href="/karelia-labs/products/agentwright/eula/">EULA</a></li></ul></div></nav>
+<div class="wrap page-head"><h1>Documentation</h1><p class="lead">Getting started, features and limits of Agentwright.</p></div>
+
+<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#what-is-recorded">What is recorded</a></li><li><a href="#read-the-activity">Read the activity</a></li><li><a href="#watch-rules">Watch rules</a></li><li><a href="#stop-a-transition">Stop a transition</a></li><li><a href="#settings">Settings</a></li><li><a href="#license">License</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
+<ul>
+<li>Jira Cloud.</li>
+<li>Agentwright installed on your site. Installing an app needs a Jira site administrator.</li>
+<li>The page is for Jira administrators.</li>
+</ul>
+<p>Recording starts when the app is installed. Nothing has to be configured.</p>
+<h2 id="what-is-recorded">What is recorded</h2>
+<p>Jira tells the app when an issue is created, changed, commented on or deleted, and which account did it. The app asks Jira what kind of account that is.</p>
+<ul>
+<li><strong>A person or a customer:</strong> the event is dropped. Nothing is stored.</li>
+<li><strong>An AI agent:</strong> one entry is written. Jira marks agent accounts as apps of the type &quot;agent&quot;.</li>
+<li><strong>Another app</strong>, such as an automation rule or an integration: one entry is written, unless you switch that off in the settings.</li>
+</ul>
+<p>An entry holds the time, the account, the issue key and issue type, the kind of action, the names of the changed fields, and for a move the status before and after. It never holds a field value, a summary, a description or the text of a comment.</p>
+<p>An agent or a rule that is set up to act under the account of a person is seen by Jira, and so by the app, as that person. Check on your own site that the accounts you care about appear in the log as you expect.</p>
+<h2 id="read-the-activity">Read the activity</h2>
+<p>Open <strong>Jira settings</strong>, <strong>Apps</strong>, <strong>AI agent activity</strong>.</p>
+<ul>
+<li>The table at the top shows who did how much in the last seven days.</li>
+<li>The list shows every action, newest first. Filter by <strong>Who</strong> (AI agents, apps or both), <strong>Action</strong>, <strong>Project key</strong> and dates, or tick <strong>Flagged only</strong>, then select <strong>Show</strong>.</li>
+<li><strong>Show older</strong> loads the next page.</li>
+<li><strong>Create an Excel file of this list</strong> builds a file in your browser with the same filters, one row per action. A file holds up to 20,000 entries; narrow the dates for more.</li>
+</ul>
+<h2 id="watch-rules">Watch rules</h2>
+<p>A watch rule flags the actions that deserve a second look. It flags; it does not stop anything.</p>
+<ol>
+<li>Open the <strong>Watch rules</strong> tab.</li>
+<li>Give the rule a <strong>Name</strong>, for example &quot;Agent deleted an issue&quot;.</li>
+<li>Choose who to watch: <strong>AI agents</strong>, <strong>Apps and automation rules</strong>, or both.</li>
+<li>Choose the actions: created, updated, moved, commented, deleted.</li>
+<li>Optional: limit the rule to project keys, to moves into certain statuses, or to changes of certain fields.</li>
+<li>Select <strong>Add rule</strong>.</li>
+</ol>
+<p>From then on, matching actions carry the name of the rule in the log. Entries written before the rule existed are not flagged.</p>
+<h2 id="stop-a-transition">Stop a transition</h2>
+<p>The app adds two validators to the workflow editor:</p>
+<ul>
+<li><strong>Only people can make this transition</strong> stops AI agents, automation rules and every other app.</li>
+<li><strong>AI agents cannot make this transition</strong> stops AI agents only.</li>
+</ul>
+<p>To use one, open the workflow, select the transition, add a rule of the kind that validates details, and pick the validator. It needs no configuration. Publish the workflow.</p>
+<p>When an account that is not allowed tries the transition, Jira refuses it with a message that says why, and the app writes the attempt to the log as <strong>Stopped by the workflow guard</strong>. People are not affected.</p>
+<p>If Jira cannot say who makes a transition, the validator lets it through: it never stops people from working.</p>
+<h2 id="settings">Settings</h2>
+<ul>
+<li><strong>Keep entries for</strong> 30, 90, 180 or 365 days. An entry is removed by itself when it reaches that age. A new length applies to entries written from then on.</li>
+<li><strong>Also record apps and automation rules, not only AI agents.</strong> Switch it off to record agents only.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>Agentwright needs an active license. Without one nothing is recorded and the validators let every transition through. Entries already recorded stay for their retention period. A site administrator can start a free trial or subscribe in the Atlassian Marketplace.</p>
+</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#what-is-recorded">What is recorded</a></li><li><a href="#read-the-activity">Read the activity</a></li><li><a href="#watch-rules">Watch rules</a></li><li><a href="#stop-a-transition">Stop a transition</a></li><li><a href="#settings">Settings</a></li><li><a href="#license">License</a></li></ol></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture><p>Apps for Confluence, Jira, Flarum and Statamic, built to run inside the platform you already use.</p></div>
+<div><h2>Products</h2><ul><li><a href="/karelia-labs/products/treewright/">Treewright</a></li><li><a href="/karelia-labs/products/specfold/">Specfold</a></li><li><a href="/karelia-labs/products/qa-knowledge-base/">Q&amp;A Knowledge Base</a></li><li><a href="/karelia-labs/products/word-and-pdf-document-generator/">Word and PDF Document Generator</a></li><li><a href="/karelia-labs/products/gridwright/">Gridwright</a></li><li><a href="/karelia-labs/products/lexiwright/">Lexiwright</a></li><li><a href="/karelia-labs/products/brandwright/">Brandwright</a></li><li><a href="/karelia-labs/products/budgetwright/">Budgetwright</a></li><li><a href="/karelia-labs/products/assetwright/">Assetwright</a></li><li><a href="/karelia-labs/products/vaultwright/">Vaultwright</a></li><li><a href="/karelia-labs/products/agentwright/">Agentwright</a></li><li><a href="/karelia-labs/products/karelia-translate/">Karelia Translate</a></li><li><a href="/karelia-labs/products/karelia-trash/">Karelia Trash</a></li><li><a href="/karelia-labs/products/karelia-spreadsheet/">Karelia Spreadsheet</a></li><li><a href="/karelia-labs/products/karelia-conversions/">Karelia Conversions</a></li><li><a href="/karelia-labs/products/karelia-tickets/">Karelia Tickets</a></li></ul></div>
+<div><h2>Karelia Labs</h2><ul><li><a href="/karelia-labs/support/">Support</a></li><li><a href="/karelia-labs/security/">Security</a></li><li><a href="/karelia-labs/legal/">Legal</a></li><li><a href="/karelia-labs/buy-by-invoice/">Buy by invoice</a></li><li><a href="https://karelialabs.gumroad.com/subscribe">Deals by email</a></li><li><a href="https://karelialabs.com/tools">All tools at karelialabs.com</a></li><li><a href="mailto:support@karelialabs.atlassian.net">support@karelialabs.atlassian.net</a></li></ul></div>
+</div><div class="wrap footer-base"><p>&copy; 2026 Karelia Labs</p><p>Atlassian, Confluence, Jira and Forge are trademarks of Atlassian. Microsoft, Word and Excel are trademarks of Microsoft Corporation. Flarum, Statamic and the other names on this site belong to their owners. Karelia Labs is an independent vendor and is not affiliated with, endorsed by or sponsored by any of them.</p></div></footer>
+</body>
+</html>

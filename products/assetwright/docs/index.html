@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assetwright documentation | Karelia Labs</title>
+<meta name="description" content="Getting started with Assetwright, how its features work and what its limits are.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D0208" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F6F3" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/assetwright/docs/">
+<link rel="icon" href="/karelia-labs/favicon.ico" sizes="48x48">
+<link rel="icon" href="/karelia-labs/assets/logo/icon-dark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/karelia-labs/assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/karelia-labs/assets/site-8b71698148.css">
+<meta property="og:site_name" content="Karelia Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Assetwright documentation | Karelia Labs">
+<meta property="og:description" content="Getting started with Assetwright, how its features work and what its limits are.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/assetwright/docs/">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/assets/og.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/karelia-labs/" aria-label="Karelia Labs, home"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture></a><nav class="nav" aria-label="Main"><a href="/karelia-labs/products/" aria-current="page">Products</a><a href="/karelia-labs/support/">Support</a><a href="/karelia-labs/security/">Security</a><a href="/karelia-labs/legal/">Legal</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div class="pband"><div class="wrap pband-inner"><a class="pband-name" href="/karelia-labs/products/assetwright/"><img class="logo" src="/karelia-labs/assets/products/assetwright.svg" alt="" width="144" height="144"><span class="t">Assetwright</span></a><span class="pband-sub">Excel export, import and bulk edit for Assets</span></div></div><nav class="tabs" aria-label="Assetwright"><div class="wrap"><ul><li><a href="/karelia-labs/products/assetwright/">Overview</a></li><li><a href="/karelia-labs/products/assetwright/docs/" aria-current="page">Documentation</a></li><li><a href="/karelia-labs/products/assetwright/support/">Support</a></li><li><a href="/karelia-labs/products/assetwright/security/">Security</a></li><li><a href="/karelia-labs/products/assetwright/privacy/">Privacy</a></li><li><a href="/karelia-labs/products/assetwright/eula/">EULA</a></li></ul></div></nav>
+<div class="wrap page-head"><h1>Documentation</h1><p class="lead">Getting started, features and limits of Assetwright.</p></div>
+
+<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#export-an-object-type-to-excel">Export an object type to Excel</a></li><li><a href="#edit-the-file">Edit the file</a></li><li><a href="#import-the-file">Import the file</a></li><li><a href="#rows-that-need-attention">Rows that need attention</a></li><li><a href="#limits">Limits</a></li><li><a href="#license">License</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
+<ul>
+<li>Jira Service Management Cloud with Assets.</li>
+<li>Assetwright installed on your site. Installing an app needs a Jira site administrator.</li>
+<li>For exporting: permission to see the object schema in Assets. For importing: permission to change objects in it.</li>
+</ul>
+<p>Assetwright reads and changes Assets as the person using it, so the roles in Assets decide what you can do. The first time an app is used, Atlassian shows a consent screen.</p>
+<h2 id="export-an-object-type-to-excel">Export an object type to Excel</h2>
+<ol>
+<li>Open <strong>Apps</strong> and choose <strong>Assets in Excel</strong>.</li>
+<li>Choose the <strong>Object schema</strong> and the <strong>Object type</strong>.</li>
+<li>On <strong>Export to Excel</strong>, select <strong>Create the Excel file</strong>, then <strong>Download</strong>.</li>
+</ol>
+<p>The file has one row per object and one column per attribute, with the object <strong>Key</strong> first.</p>
+<ul>
+<li>Text, numbers, dates and yes/no values arrive as real Excel values.</li>
+<li>An attribute with several values holds them in one cell, separated by a semicolon and a space.</li>
+<li>A reference to another object is written as its key with the label in brackets, for example <code>IT-90 (Finance team)</code>.</li>
+<li>Columns that Assets fills in itself, such as Created, are marked <strong>(read-only)</strong> in the heading.</li>
+</ul>
+<p>The file is built in your browser from Assets data.</p>
+<h2 id="edit-the-file">Edit the file</h2>
+<p>Edit the file in Excel and keep the first row as it is.</p>
+<ul>
+<li>To change an object, change the cells in its row.</li>
+<li>To create an object, add a row and leave <strong>Key</strong> empty.</li>
+<li>Leave a cell as it is to keep the value. Clear a cell to empty the attribute.</li>
+<li>For a reference, the key is enough: <code>IT-90</code>.</li>
+</ul>
+<h2 id="import-the-file">Import the file</h2>
+<ol>
+<li>Open the same object type and choose <strong>Import from Excel</strong>.</li>
+<li>Upload the file.</li>
+<li>Read the preview. It says how many objects will change and how many will be created, and lists every change: the object, the attribute, what Assets holds now and what the file says.</li>
+<li>Select <strong>Apply</strong> to write the changes, or <strong>Cancel</strong>.</li>
+</ol>
+<p>Nothing is written until you select Apply. Only the cells that differ from Assets are written. Assets records each change in the history of the object, under your name.</p>
+<h2 id="rows-that-need-attention">Rows that need attention</h2>
+<p>A row with a mistake is skipped whole, and the preview names it: the row number, the column and what is wrong, for example a word in a number column or a value that is not one of the options of a select attribute. The other rows go through. Correct the file and import it again; rows that are already the same in Assets are left alone.</p>
+<p>A row is also skipped when a required attribute is empty, when its key is not an object of this object type, or when the same key appears twice in the file. A column that is not an attribute of the object type is ignored, and the preview says so.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The first sheet of the file is read. The file can be up to 4 MB, 5,000 rows and 200 columns.</li>
+<li>The import is matched on the object key. Changing a key in the file does not rename an object.</li>
+<li>Read-only columns and attributes of kinds the app does not edit (for example users and groups) are exported but not changed on import.</li>
+<li>An upload waits for at most one hour. After that, upload the file again.</li>
+<li>Objects are written one at a time, so a large import takes a while. Keep the page open.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>Assetwright needs an active license. A site administrator can start a free trial or subscribe in the Atlassian Marketplace. The app keeps no data of its own, so nothing is lost while the license is not active.</p>
+</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#export-an-object-type-to-excel">Export an object type to Excel</a></li><li><a href="#edit-the-file">Edit the file</a></li><li><a href="#import-the-file">Import the file</a></li><li><a href="#rows-that-need-attention">Rows that need attention</a></li><li><a href="#limits">Limits</a></li><li><a href="#license">License</a></li></ol></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture><p>Apps for Confluence, Jira, Flarum and Statamic, built to run inside the platform you already use.</p></div>
+<div><h2>Products</h2><ul><li><a href="/karelia-labs/products/treewright/">Treewright</a></li><li><a href="/karelia-labs/products/specfold/">Specfold</a></li><li><a href="/karelia-labs/products/qa-knowledge-base/">Q&amp;A Knowledge Base</a></li><li><a href="/karelia-labs/products/word-and-pdf-document-generator/">Word and PDF Document Generator</a></li><li><a href="/karelia-labs/products/gridwright/">Gridwright</a></li><li><a href="/karelia-labs/products/lexiwright/">Lexiwright</a></li><li><a href="/karelia-labs/products/brandwright/">Brandwright</a></li><li><a href="/karelia-labs/products/budgetwright/">Budgetwright</a></li><li><a href="/karelia-labs/products/assetwright/">Assetwright</a></li><li><a href="/karelia-labs/products/vaultwright/">Vaultwright</a></li><li><a href="/karelia-labs/products/agentwright/">Agentwright</a></li><li><a href="/karelia-labs/products/karelia-translate/">Karelia Translate</a></li><li><a href="/karelia-labs/products/karelia-trash/">Karelia Trash</a></li><li><a href="/karelia-labs/products/karelia-spreadsheet/">Karelia Spreadsheet</a></li><li><a href="/karelia-labs/products/karelia-conversions/">Karelia Conversions</a></li><li><a href="/karelia-labs/products/karelia-tickets/">Karelia Tickets</a></li></ul></div>
+<div><h2>Karelia Labs</h2><ul><li><a href="/karelia-labs/support/">Support</a></li><li><a href="/karelia-labs/security/">Security</a></li><li><a href="/karelia-labs/legal/">Legal</a></li><li><a href="/karelia-labs/buy-by-invoice/">Buy by invoice</a></li><li><a href="https://karelialabs.gumroad.com/subscribe">Deals by email</a></li><li><a href="https://karelialabs.com/tools">All tools at karelialabs.com</a></li><li><a href="mailto:support@karelialabs.atlassian.net">support@karelialabs.atlassian.net</a></li></ul></div>
+</div><div class="wrap footer-base"><p>&copy; 2026 Karelia Labs</p><p>Atlassian, Confluence, Jira and Forge are trademarks of Atlassian. Microsoft, Word and Excel are trademarks of Microsoft Corporation. Flarum, Statamic and the other names on this site belong to their owners. Karelia Labs is an independent vendor and is not affiliated with, endorsed by or sponsored by any of them.</p></div></footer>
+</body>
+</html>

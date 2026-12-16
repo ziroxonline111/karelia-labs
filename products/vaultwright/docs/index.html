@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaultwright documentation | Karelia Labs</title>
+<meta name="description" content="Getting started with Vaultwright, how its features work and what its limits are.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D0208" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F6F3" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/vaultwright/docs/">
+<link rel="icon" href="/karelia-labs/favicon.ico" sizes="48x48">
+<link rel="icon" href="/karelia-labs/assets/logo/icon-dark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/karelia-labs/assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/karelia-labs/assets/site-8b71698148.css">
+<meta property="og:site_name" content="Karelia Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vaultwright documentation | Karelia Labs">
+<meta property="og:description" content="Getting started with Vaultwright, how its features work and what its limits are.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/vaultwright/docs/">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/assets/og.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/karelia-labs/" aria-label="Karelia Labs, home"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture></a><nav class="nav" aria-label="Main"><a href="/karelia-labs/products/" aria-current="page">Products</a><a href="/karelia-labs/support/">Support</a><a href="/karelia-labs/security/">Security</a><a href="/karelia-labs/legal/">Legal</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div class="pband"><div class="wrap pband-inner"><a class="pband-name" href="/karelia-labs/products/vaultwright/"><img class="logo" src="/karelia-labs/assets/products/vaultwright.svg" alt="" width="144" height="144"><span class="t">Vaultwright</span></a><span class="pband-sub">A secrets vault for Jira Automation web requests</span></div></div><nav class="tabs" aria-label="Vaultwright"><div class="wrap"><ul><li><a href="/karelia-labs/products/vaultwright/">Overview</a></li><li><a href="/karelia-labs/products/vaultwright/docs/" aria-current="page">Documentation</a></li><li><a href="/karelia-labs/products/vaultwright/support/">Support</a></li><li><a href="/karelia-labs/products/vaultwright/security/">Security</a></li><li><a href="/karelia-labs/products/vaultwright/privacy/">Privacy</a></li><li><a href="/karelia-labs/products/vaultwright/eula/">EULA</a></li></ul></div></nav>
+<div class="wrap page-head"><h1>Documentation</h1><p class="lead">Getting started, features and limits of Vaultwright.</p></div>
+
+<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#set-up-in-three-steps">Set up in three steps</a></li><li><a href="#store-a-secret">Store a secret</a></li><li><a href="#use-a-secret-in-a-rule">Use a secret in a rule</a></li><li><a href="#what-keeps-a-secret-safe">What keeps a secret safe</a></li><li><a href="#when-a-rule-fails">When a rule fails</a></li><li><a href="#limits">Limits</a></li><li><a href="#license">License</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
+<ul>
+<li>Jira Cloud with Automation.</li>
+<li>Vaultwright installed on your site. Installing an app needs a Jira site administrator.</li>
+<li>A Jira administrator to store secrets and approve hosts. People who build rules need no special permission.</li>
+</ul>
+<p>Vaultwright sends web requests to other servers. That is its purpose, and it can only reach the hosts you approve. Because of this it is not part of Atlassian&#39;s Runs on Atlassian program.</p>
+<h2 id="set-up-in-three-steps">Set up in three steps</h2>
+<ol>
+<li>Open <strong>Jira settings</strong>, <strong>Apps</strong>, <strong>Automation secrets</strong>.</li>
+<li>On <strong>Addresses</strong>, type the host your rules call, for example <code>api.example.com</code>, and select <strong>Approve address</strong>. Atlassian asks you to confirm.</li>
+<li>On <strong>Secrets</strong>, store the secret (see <a href="#store-a-secret">Store a secret</a>).</li>
+</ol>
+<h2 id="store-a-secret">Store a secret</h2>
+<ol>
+<li><strong>Name</strong>: letters, digits and underscores, for example <code>CRM_TOKEN</code>.</li>
+<li><strong>Value</strong>: the token or key. It is stored encrypted and is never shown again, not on this page either.</li>
+<li><strong>May be sent to</strong>: the host or hosts this secret may be sent to. Several hosts are separated by commas.</li>
+<li><strong>What it is for</strong>: an optional note for your colleagues.</li>
+<li>Select <strong>Store</strong>.</li>
+</ol>
+<p>To replace a value, store the secret again under the same name. Leave <strong>Value</strong> empty to keep the stored value and change only the hosts, and the note empty to keep the note. <strong>Delete</strong> removes the secret; rules that use it then fail and say which secret is missing.</p>
+<p>The list shows when each value was set and how often rules have used it.</p>
+<h2 id="use-a-secret-in-a-rule">Use a secret in a rule</h2>
+<ol>
+<li>In an Automation rule, add the action <strong>Send web request with a stored secret</strong>. The first time, Automation asks you to connect it to Vaultwright.</li>
+<li>Choose the <strong>Method</strong> and type the <strong>URL</strong>. It has to start with https.</li>
+<li>In <strong>Headers</strong>, write one header per line and name the secret in square brackets:</li>
+</ol>
+<pre tabindex="0"><code>Authorization: Bearer [[secret:CRM_TOKEN]]
+</code></pre>
+<ol start="4">
+<li>Optional: write the <strong>Body</strong>. It is sent as JSON unless a Content-Type header says otherwise. Smart values such as <code>{{issue.key}}</code> work in the URL, the headers and the body, and a secret can be used in the body too.</li>
+<li>Optional: <strong>Success status</strong> says which answers count as success, for example <code>200,201</code> or <code>2xx,404</code>. Any 2xx answer counts when it is empty.</li>
+</ol>
+<p>The secret is written with square brackets on purpose. Automation fills in everything in double curly braces itself, before the app runs, and would leave the secret empty.</p>
+<p>The form lists the stored secrets and the hosts each may be sent to.</p>
+<h2 id="what-keeps-a-secret-safe">What keeps a secret safe</h2>
+<ul>
+<li>The value is filled in when the request leaves. It is not in the rule and not in the audit log of Automation.</li>
+<li>A secret is sent only to a host in its own <strong>May be sent to</strong> list. For any other host the rule fails and the value is not even read.</li>
+<li>A secret cannot be part of the URL, because addresses end up in logs on the way.</li>
+<li>Only https is used, and redirects are not followed.</li>
+<li>When a request that carried a secret fails, the rule shows the status code only, never a part of the answer.</li>
+</ul>
+<p>Two things the app cannot do for you. On a host that many customers share, a person who can build rules could send the secret to their own account on that host. And whoever runs the receiving server sees the secret, as with any API token. Give each secret the narrowest host you can, and rotate secrets as you would anywhere else.</p>
+<h2 id="when-a-rule-fails">When a rule fails</h2>
+<p>The audit log of the rule shows the reason:</p>
+<ul>
+<li><strong>There is no stored secret named ...</strong>: the name in the rule does not match a stored secret.</li>
+<li><strong>The secret ... is not allowed to be sent to ...</strong>: add the host to the secret under <strong>Secrets</strong>.</li>
+<li><strong>The app is not allowed to call ...</strong>: approve the host under <strong>Addresses</strong>.</li>
+<li><strong>... answered 401</strong> (or another status): the other server refused the request. Check the secret and the header.</li>
+<li><strong>... a redirect</strong>: use the final address in the rule.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Up to 100 secrets, 8,000 characters per secret and 10 hosts per secret.</li>
+<li>A request has 20 seconds to be answered.</li>
+<li>The answer of a request is not passed on to later steps of the rule. The action is for sending, such as creating a ticket or posting a message.</li>
+<li>Host names are exact: <code>api.example.com</code> does not cover <code>eu.api.example.com</code>.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>Vaultwright needs an active license. Without one, rules that use the action fail and say so; the stored secrets stay stored. A site administrator can start a free trial or subscribe in the Atlassian Marketplace.</p>
+</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#set-up-in-three-steps">Set up in three steps</a></li><li><a href="#store-a-secret">Store a secret</a></li><li><a href="#use-a-secret-in-a-rule">Use a secret in a rule</a></li><li><a href="#what-keeps-a-secret-safe">What keeps a secret safe</a></li><li><a href="#when-a-rule-fails">When a rule fails</a></li><li><a href="#limits">Limits</a></li><li><a href="#license">License</a></li></ol></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture><p>Apps for Confluence, Jira, Flarum and Statamic, built to run inside the platform you already use.</p></div>
+<div><h2>Products</h2><ul><li><a href="/karelia-labs/products/treewright/">Treewright</a></li><li><a href="/karelia-labs/products/specfold/">Specfold</a></li><li><a href="/karelia-labs/products/qa-knowledge-base/">Q&amp;A Knowledge Base</a></li><li><a href="/karelia-labs/products/word-and-pdf-document-generator/">Word and PDF Document Generator</a></li><li><a href="/karelia-labs/products/gridwright/">Gridwright</a></li><li><a href="/karelia-labs/products/lexiwright/">Lexiwright</a></li><li><a href="/karelia-labs/products/brandwright/">Brandwright</a></li><li><a href="/karelia-labs/products/budgetwright/">Budgetwright</a></li><li><a href="/karelia-labs/products/assetwright/">Assetwright</a></li><li><a href="/karelia-labs/products/vaultwright/">Vaultwright</a></li><li><a href="/karelia-labs/products/agentwright/">Agentwright</a></li><li><a href="/karelia-labs/products/karelia-translate/">Karelia Translate</a></li><li><a href="/karelia-labs/products/karelia-trash/">Karelia Trash</a></li><li><a href="/karelia-labs/products/karelia-spreadsheet/">Karelia Spreadsheet</a></li><li><a href="/karelia-labs/products/karelia-conversions/">Karelia Conversions</a></li><li><a href="/karelia-labs/products/karelia-tickets/">Karelia Tickets</a></li></ul></div>
+<div><h2>Karelia Labs</h2><ul><li><a href="/karelia-labs/support/">Support</a></li><li><a href="/karelia-labs/security/">Security</a></li><li><a href="/karelia-labs/legal/">Legal</a></li><li><a href="/karelia-labs/buy-by-invoice/">Buy by invoice</a></li><li><a href="https://karelialabs.gumroad.com/subscribe">Deals by email</a></li><li><a href="https://karelialabs.com/tools">All tools at karelialabs.com</a></li><li><a href="mailto:support@karelialabs.atlassian.net">support@karelialabs.atlassian.net</a></li></ul></div>
+</div><div class="wrap footer-base"><p>&copy; 2026 Karelia Labs</p><p>Atlassian, Confluence, Jira and Forge are trademarks of Atlassian. Microsoft, Word and Excel are trademarks of Microsoft Corporation. Flarum, Statamic and the other names on this site belong to their owners. Karelia Labs is an independent vendor and is not affiliated with, endorsed by or sponsored by any of them.</p></div></footer>
+</body>
+</html>

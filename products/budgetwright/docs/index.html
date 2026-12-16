@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budgetwright documentation | Karelia Labs</title>
+<meta name="description" content="Getting started with Budgetwright, how its features work and what its limits are.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D0208" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F6F3" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/budgetwright/docs/">
+<link rel="icon" href="/karelia-labs/favicon.ico" sizes="48x48">
+<link rel="icon" href="/karelia-labs/assets/logo/icon-dark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/karelia-labs/assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/karelia-labs/assets/site-8b71698148.css">
+<meta property="og:site_name" content="Karelia Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Budgetwright documentation | Karelia Labs">
+<meta property="og:description" content="Getting started with Budgetwright, how its features work and what its limits are.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/budgetwright/docs/">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/assets/og.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/karelia-labs/" aria-label="Karelia Labs, home"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture></a><nav class="nav" aria-label="Main"><a href="/karelia-labs/products/" aria-current="page">Products</a><a href="/karelia-labs/support/">Support</a><a href="/karelia-labs/security/">Security</a><a href="/karelia-labs/legal/">Legal</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div class="pband"><div class="wrap pband-inner"><a class="pband-name" href="/karelia-labs/products/budgetwright/"><img class="logo" src="/karelia-labs/assets/products/budgetwright.svg" alt="" width="144" height="144"><span class="t">Budgetwright</span></a><span class="pband-sub">Project budgets and cost tracking for Jira</span></div></div><nav class="tabs" aria-label="Budgetwright"><div class="wrap"><ul><li><a href="/karelia-labs/products/budgetwright/">Overview</a></li><li><a href="/karelia-labs/products/budgetwright/docs/" aria-current="page">Documentation</a></li><li><a href="/karelia-labs/products/budgetwright/support/">Support</a></li><li><a href="/karelia-labs/products/budgetwright/security/">Security</a></li><li><a href="/karelia-labs/products/budgetwright/privacy/">Privacy</a></li><li><a href="/karelia-labs/products/budgetwright/eula/">EULA</a></li></ul></div></nav>
+<div class="wrap page-head"><h1>Documentation</h1><p class="lead">Getting started, features and limits of Budgetwright.</p></div>
+
+<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#set-up-in-three-steps">Set up in three steps</a></li><li><a href="#hourly-rates">Hourly rates</a></li><li><a href="#create-a-budget">Create a budget</a></li><li><a href="#read-a-report">Read a report</a></li><li><a href="#who-sees-what">Who sees what</a></li><li><a href="#limits">Limits</a></li><li><a href="#license">License</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
+<ul>
+<li>Jira Cloud, with time logged on issues (Jira&#39;s own worklogs).</li>
+<li>Budgetwright installed on your site. Installing an app needs a Jira site administrator.</li>
+</ul>
+<p>Budgetwright only reads from Jira, as the person using it. The first time an app is used, Atlassian shows a consent screen.</p>
+<h2 id="set-up-in-three-steps">Set up in three steps</h2>
+<ol>
+<li>Open <strong>Jira settings</strong>, <strong>Apps</strong>, <strong>Budget rates and access</strong>. Choose the <strong>Currency</strong> and the <strong>Time zone</strong>, and select <strong>Save settings</strong>. The time zone decides which day and month a worklog belongs to.</li>
+<li>On the <strong>Hourly rates</strong> tab, add at least one rate (see <a href="#hourly-rates">Hourly rates</a>).</li>
+<li>Open <strong>Apps</strong>, <strong>Budgets</strong>, and select <strong>New budget</strong>.</li>
+</ol>
+<h2 id="hourly-rates">Hourly rates</h2>
+<p>A rate has a price per hour and a start day. It can apply to one person, to one project, to one person on one project, or to everybody.</p>
+<ul>
+<li>For each worklog the most specific rate that has started wins: person and project, then person, then project, then everybody, then the <strong>Default hourly rate</strong> from the settings.</li>
+<li>A raise is a new rate with a later start day. Earlier months keep their cost.</li>
+<li>Work that no rate covers is counted as hours without a cost. Every report says how many hours that is.</li>
+</ul>
+<p>Rates are shown to Jira administrators only.</p>
+<h2 id="create-a-budget">Create a budget</h2>
+<p>A budget is a Jira query, an amount and a period.</p>
+<ol>
+<li>Give the budget a <strong>Name</strong>.</li>
+<li>Under <strong>Work that counts (JQL)</strong>, write a Jira query, for example <code>project = WEB</code> or <code>labels = retainer</code>. Select <strong>Check the query</strong> to see how many issues it matches. A query cannot contain ORDER BY.</li>
+<li>Under <strong>Period</strong>, choose <strong>One period with a start and an end</strong> (a project, a phase, a quarter) or <strong>The same budget every calendar month</strong> (a retainer, a support contract), and the dates.</li>
+<li>Enter the amount, the hours, or both.</li>
+<li>Optional: under <strong>Capital expenditure (CapEx)</strong>, mark capital expenditure by issue type or by label.</li>
+<li>Save the budget.</li>
+</ol>
+<h2 id="read-a-report">Read a report</h2>
+<p>Open a budget and select <strong>Calculate</strong>. A long calculation runs in steps; keep the page open.</p>
+<ul>
+<li><strong>Spent</strong> and <strong>Left</strong> against the amount, <strong>Hours logged</strong> and <strong>Hours left</strong> against the hours, with a forecast for the end of the period.</li>
+<li><strong>Overview</strong> shows the spend over the period next to the budget line, and the split into capital and operating expenditure.</li>
+<li><strong>People</strong>, <strong>Issue types</strong>, <strong>Parents</strong> and <strong>Issues</strong> show where the cost comes from.</li>
+<li><strong>Export</strong> builds an Excel workbook in your browser: a summary, one sheet each for people, issue types, parents, days and months, and every priced worklog.</li>
+</ul>
+<p>A report shows when it was calculated. Nothing recalculates in the background: select <strong>Calculate again</strong> for fresh figures.</p>
+<p>The forecast assumes the same spend per working day, Monday to Friday. Public holidays are not known to the app.</p>
+<h2 id="who-sees-what">Who sees what</h2>
+<ul>
+<li>Jira administrators see everything, including the rates.</li>
+<li><strong>Budget managers</strong> are the groups you choose in the settings. They create budgets and read reports. Everybody else sees nothing.</li>
+<li>Budget managers see cost in total and by issue type, parent and day. They see cost per person, per issue and per worklog only if an administrator switches on <strong>Budget managers see cost per person, per issue and per worklog</strong>.</li>
+<li>A total that covers the work of a single person still shows what that person costs. Choose the budget groups with that in mind.</li>
+<li>A report is calculated with the Jira permissions of the person who presses Calculate. Its totals are shown to every budget manager; the names of issues and parents in it are shown only to that person.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One currency and one time zone per site.</li>
+<li>Up to 200 budgets and 1,000 rates.</li>
+<li>A calculation reads up to 20,000 issues with logged work and says so when it stops there.</li>
+<li>A budget covers one period of up to three years, or the same amount every calendar month.</li>
+<li>The app prices logged time. Fixed costs such as licences or travel are not part of it.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>Budgetwright needs an active license. Without one the pages show no budgets; rates, budgets and reports stay stored. A site administrator can start a free trial or subscribe in the Atlassian Marketplace.</p>
+</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#set-up-in-three-steps">Set up in three steps</a></li><li><a href="#hourly-rates">Hourly rates</a></li><li><a href="#create-a-budget">Create a budget</a></li><li><a href="#read-a-report">Read a report</a></li><li><a href="#who-sees-what">Who sees what</a></li><li><a href="#limits">Limits</a></li><li><a href="#license">License</a></li></ol></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture><p>Apps for Confluence, Jira, Flarum and Statamic, built to run inside the platform you already use.</p></div>
+<div><h2>Products</h2><ul><li><a href="/karelia-labs/products/treewright/">Treewright</a></li><li><a href="/karelia-labs/products/specfold/">Specfold</a></li><li><a href="/karelia-labs/products/qa-knowledge-base/">Q&amp;A Knowledge Base</a></li><li><a href="/karelia-labs/products/word-and-pdf-document-generator/">Word and PDF Document Generator</a></li><li><a href="/karelia-labs/products/gridwright/">Gridwright</a></li><li><a href="/karelia-labs/products/lexiwright/">Lexiwright</a></li><li><a href="/karelia-labs/products/brandwright/">Brandwright</a></li><li><a href="/karelia-labs/products/budgetwright/">Budgetwright</a></li><li><a href="/karelia-labs/products/assetwright/">Assetwright</a></li><li><a href="/karelia-labs/products/vaultwright/">Vaultwright</a></li><li><a href="/karelia-labs/products/agentwright/">Agentwright</a></li><li><a href="/karelia-labs/products/karelia-translate/">Karelia Translate</a></li><li><a href="/karelia-labs/products/karelia-trash/">Karelia Trash</a></li><li><a href="/karelia-labs/products/karelia-spreadsheet/">Karelia Spreadsheet</a></li><li><a href="/karelia-labs/products/karelia-conversions/">Karelia Conversions</a></li><li><a href="/karelia-labs/products/karelia-tickets/">Karelia Tickets</a></li></ul></div>
+<div><h2>Karelia Labs</h2><ul><li><a href="/karelia-labs/support/">Support</a></li><li><a href="/karelia-labs/security/">Security</a></li><li><a href="/karelia-labs/legal/">Legal</a></li><li><a href="/karelia-labs/buy-by-invoice/">Buy by invoice</a></li><li><a href="https://karelialabs.gumroad.com/subscribe">Deals by email</a></li><li><a href="https://karelialabs.com/tools">All tools at karelialabs.com</a></li><li><a href="mailto:support@karelialabs.atlassian.net">support@karelialabs.atlassian.net</a></li></ul></div>
+</div><div class="wrap footer-base"><p>&copy; 2026 Karelia Labs</p><p>Atlassian, Confluence, Jira and Forge are trademarks of Atlassian. Microsoft, Word and Excel are trademarks of Microsoft Corporation. Flarum, Statamic and the other names on this site belong to their owners. Karelia Labs is an independent vendor and is not affiliated with, endorsed by or sponsored by any of them.</p></div></footer>
+</body>
+</html>
