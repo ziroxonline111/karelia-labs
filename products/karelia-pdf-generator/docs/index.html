@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karelia PDF Generator documentation | Karelia Labs</title>
+<meta name="description" content="Getting started with Karelia PDF Generator, how its features work and what its limits are.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D0208" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F6F3" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/karelia-pdf-generator/docs/">
+<link rel="icon" href="/karelia-labs/favicon.ico" sizes="48x48">
+<link rel="icon" href="/karelia-labs/assets/logo/icon-dark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/karelia-labs/assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/karelia-labs/assets/site-8b71698148.css">
+<meta property="og:site_name" content="Karelia Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karelia PDF Generator documentation | Karelia Labs">
+<meta property="og:description" content="Getting started with Karelia PDF Generator, how its features work and what its limits are.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/karelia-pdf-generator/docs/">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/assets/og.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/karelia-labs/" aria-label="Karelia Labs, home"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture></a><nav class="nav" aria-label="Main"><a href="/karelia-labs/products/" aria-current="page">Products</a><a href="/karelia-labs/support/">Support</a><a href="/karelia-labs/security/">Security</a><a href="/karelia-labs/legal/">Legal</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div class="pband"><div class="wrap pband-inner"><a class="pband-name" href="/karelia-labs/products/karelia-pdf-generator/"><img class="logo" src="/karelia-labs/assets/products/karelia-pdf-generator.svg" alt="" width="144" height="144"><span class="t">Karelia PDF Generator</span></a><span class="pband-sub">PDFs of Statamic entries and form submissions</span></div></div><nav class="tabs" aria-label="Karelia PDF Generator"><div class="wrap"><ul><li><a href="/karelia-labs/products/karelia-pdf-generator/">Overview</a></li><li><a href="/karelia-labs/products/karelia-pdf-generator/docs/" aria-current="page">Documentation</a></li><li><a href="/karelia-labs/products/karelia-pdf-generator/support/">Support</a></li><li><a href="/karelia-labs/products/karelia-pdf-generator/security/">Security</a></li><li><a href="/karelia-labs/products/karelia-pdf-generator/privacy/">Privacy</a></li><li><a href="/karelia-labs/products/karelia-pdf-generator/eula/">EULA</a></li></ul></div></nav>
+<div class="wrap page-head"><h1>Documentation</h1><p class="lead">Getting started, features and limits of Karelia PDF Generator.</p></div>
+
+<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#set-up">Set up</a></li><li><a href="#preview">Preview</a></li><li><a href="#what-visitors-can-open">What visitors can open</a></li><li><a href="#pdfs-of-form-submissions">PDFs of form submissions</a></li><li><a href="#templates">Templates</a></li><li><a href="#who-can-use-it">Who can use it</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
+<ul>
+<li>Statamic 6.45 or later, on PHP 8.3 or later with the <code>dom</code> and <code>mbstring</code> extensions.</li>
+<li><strong>Statamic Core or Pro.</strong> No feature needs Pro.</li>
+<li>The <code>gd</code> extension for PNG, GIF and WebP images. JPEG images work without it.</li>
+<li>Composer on the server or in your deployment. Nothing else needs to be installed on the server: the PDFs are made with dompdf, which is written in PHP.</li>
+</ul>
+<h2 id="install">Install</h2>
+<ol>
+<li>In the folder where your site is installed, run:</li>
+</ol>
+<pre tabindex="0"><code class="language-bash">composer require karelialabs/statamic-pdf-generator
+</code></pre>
+<ol start="2">
+<li>For the live site, you need a licence from the Statamic Marketplace, attached to the site in your statamic.com account as with any paid addon. Version 1.0.0 was released on 19 December 2026 and is not listed on the Marketplace yet. Local and staging copies of the site need no licence.</li>
+</ol>
+<p><strong>PDF Generator</strong> appears under <strong>Tools</strong> in the Control Panel. Nothing changes until you add a collection or a form in its settings.</p>
+<h2 id="set-up">Set up</h2>
+<ol>
+<li>Open <strong>Tools → PDF Generator</strong> and click <strong>Settings</strong>.</li>
+<li>Under <strong>Entries</strong>, add a collection. Leave <strong>Template</strong> empty for the built-in template, choose the paper and orientation, and switch on <strong>Public link</strong> if visitors may open the PDFs of its published entries.</li>
+<li>Under <strong>Form submissions</strong>, add each form whose emails should get a PDF of the submission. The form needs at least one email, set up under <strong>Forms</strong> as usual.</li>
+<li>Save. <strong>Download PDF</strong> now shows in the actions of the collection&#39;s entries, in the listing and in the <strong>…</strong> menu on each entry&#39;s page.</li>
+<li>For the public link, add the tag to the template of the entry&#39;s page:</li>
+</ol>
+<pre tabindex="0"><code class="language-antlers">{{ pdf_generator }}
+    &lt;a href=&quot;{{ url }}&quot;&gt;Open the PDF&lt;/a&gt;
+    &lt;a href=&quot;{{ download_url }}&quot;&gt;Download {{ filename }}&lt;/a&gt;
+{{ /pdf_generator }}
+</code></pre>
+<p>The pair shows nothing for an entry whose PDF visitors may not open. On its own, <code>{{ pdf_generator }}</code> gives just the address, and <code>{{ pdf_generator download=&quot;true&quot; }}</code> the address that saves the file instead of opening it. Add <code>entry=&quot;...&quot;</code> with an entry&#39;s ID for another entry than the current one.</p>
+<p>The settings page refuses a collection or form listed twice and a template that does not exist.</p>
+<h2 id="preview">Preview</h2>
+<p><strong>Tools → PDF Generator</strong> shows which collections and forms have PDFs, with which template and paper, and opens the PDF of the latest entry or submission, so you can check a template before anyone downloads it.</p>
+<h2 id="what-visitors-can-open">What visitors can open</h2>
+<ul>
+<li>Only PDFs of entries the public can already see, in collections where <strong>Public link</strong> is on. Drafts and unpublished, scheduled, expired, private and password-protected entries are never rendered for visitors.</li>
+<li>Each visitor can open at most 30 PDFs a minute.</li>
+<li>The PDF links are never stored by Statamic&#39;s static cache.</li>
+</ul>
+<h2 id="pdfs-of-form-submissions">PDFs of form submissions</h2>
+<p>Every email of the forms you add gets a PDF of the submission. If the PDF cannot be made, the email still goes out, without it, and the error is written to your site&#39;s log. Files visitors upload with the form are listed by name in the PDF, not embedded.</p>
+<h2 id="templates">Templates</h2>
+<ul>
+<li><strong>Your own templates</strong> go in <code>resources/views/pdf</code>, for example <code>resources/views/pdf/brochure.antlers.html</code>, which you then choose as <code>pdf/brochure</code> in the settings. A template is a whole HTML document of its own: your site&#39;s layout is not used.</li>
+<li><strong>An entry template</strong> gets everything the entry&#39;s page gets: <code>{{ title }}</code>, every field, <code>{{ permalink }}</code>, <code>{{ site }}</code> and your globals.</li>
+<li><strong>A submission template</strong> gets each field by its handle, <code>{{ form:title }}</code>, <code>{{ form:handle }}</code>, <code>{{ id }}</code> and <code>{{ date }}</code>. These values were typed by visitors, so write them as <code>{{ name | sanitize }}</code>, never as HTML.</li>
+<li><strong>Both also get the rows of the built-in templates</strong>: <code>pdf_fields</code> (every field), <code>pdf_hero</code> (the first image field), <code>pdf_details</code> (the short fields) and <code>pdf_blocks</code> (the rest). Each row has <code>display</code>, <code>handle</code>, <code>type</code> and <code>html</code>. In submissions, <code>html</code> is already escaped.</li>
+<li><strong>To change the built-in templates</strong>, copy them into your site with <code>php artisan vendor:publish --tag=statamic-pdf-generator-templates</code>. Your copies in <code>resources/views/vendor/statamic-pdf-generator</code> are then used in their place.</li>
+<li><strong>Images</strong> work with <code>&lt;img src=&quot;{{ image:url }}&quot;&gt;</code> for assets in a container whose files are in your public folder, which is how a new Statamic site stores them. Addresses on your own domain and addresses starting with <code>/</code> are read from the public folder.</li>
+<li><strong>Fonts:</strong> DejaVu Sans, Serif and Mono are built in and cover most European languages, Greek and Cyrillic. Your own TTF fonts work with <code>@font-face</code> when the font file is in your public folder.</li>
+<li><strong>CSS:</strong> the engine supports CSS 2.1 and parts of CSS 3: tables, floats, positioning, <code>@page</code> margins, page breaks and page numbers with <code>counter(page)</code>. It has no flexbox or grid, and your site&#39;s own stylesheet is not used unless you link it in the template.</li>
+</ul>
+<h2 id="who-can-use-it">Who can use it</h2>
+<ul>
+<li><strong>Download PDF</strong> is offered to everyone who may view the entry. It works for drafts too.</li>
+<li><strong>Settings</strong> and <strong>Tools → PDF Generator</strong> are for super admins, people with <em>Configure addons</em>, and people with the addon&#39;s own permission <em>Karelia PDF Generator settings</em> (under <strong>Users → Roles</strong>, in the Addons group). A preview also needs permission to view that entry or that form&#39;s submissions.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>A PDF is made each time it is asked for.</strong> That takes about half a second for a page or two with images.</li>
+<li><strong>Images on other disks are not embedded</strong>, such as assets on Amazon S3, because the engine only reads files in your public folder. The same goes for Glide addresses. Use <code>{{ glide:data_url :src=&quot;image&quot; width=&quot;1200&quot; }}</code> as the image address to embed a Glide image.</li>
+<li><strong>An image is never split across two pages.</strong> A tall image moves to the next page, and the built-in template limits its height.</li>
+<li><strong>Each PDF is made in the site and language of its entry or submission.</strong> This has been tested on a single-site install.</li>
+<li><strong>Statamic&#39;s Control Panel writes two harmless errors to the browser console after a download action</strong>, because it reads the downloaded file as if it were a reply in JSON. The file downloads all the same.</li>
+<li><strong>The settings are saved with Statamic&#39;s addon settings</strong>, by default in <code>resources/addons/statamic-pdf-generator.yaml</code>, so they can go into git with the rest of your site.</li>
+<li><strong>Nothing leaves your server.</strong> The addon has no telemetry and never contacts us, and the PDF engine never contacts another host. The PDF of a submission travels only in the emails the form already sends, through your site&#39;s own mail setup. The addon writes to your site&#39;s log only when the PDF of a submission cannot be made.</li>
+</ul>
+<h2 id="privacy">Privacy</h2>
+<p>A PDF contains what is in the entry or form submission it is made from. The addon keeps no PDFs: it makes each one when it is asked for, and hands it to the person who asked or attaches it to the form&#39;s emails. To limit each visitor to 30 PDFs a minute, the visitor&#39;s IP address is kept in your site&#39;s cache for about a minute. Nothing is sent to us. The <a href="/karelia-labs/products/karelia-pdf-generator/privacy/">privacy policy</a> and the <a href="/karelia-labs/products/karelia-pdf-generator/security/">security page</a> have the details.</p>
+<h2 id="remove-the-addon">Remove the addon</h2>
+<p>Remove the <code>pdf_generator</code> tags from your templates, then run:</p>
+<pre tabindex="0"><code class="language-bash">composer remove karelialabs/statamic-pdf-generator
+</code></pre>
+<p>The settings stay in <code>resources/addons/statamic-pdf-generator.yaml</code> and your templates in <code>resources/views/pdf</code> until you delete them. You can also delete <code>resources/views/vendor/statamic-pdf-generator</code> if you copied the built-in templates, and the font cache in <code>storage/framework/cache/pdf-generator</code>.</p>
+<h2 id="need-help">Need help?</h2>
+<p>See the <a href="/karelia-labs/products/karelia-pdf-generator/support/">support page</a>, or write to the support address there with your Statamic version and the addon version.</p>
+</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#set-up">Set up</a></li><li><a href="#preview">Preview</a></li><li><a href="#what-visitors-can-open">What visitors can open</a></li><li><a href="#pdfs-of-form-submissions">PDFs of form submissions</a></li><li><a href="#templates">Templates</a></li><li><a href="#who-can-use-it">Who can use it</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture><p>Apps for Confluence, Jira, Flarum and Statamic, built to run inside the platform you already use.</p></div>
+<div><h2>Products</h2><ul><li><a href="/karelia-labs/products/treewright/">Treewright</a></li><li><a href="/karelia-labs/products/specfold/">Specfold</a></li><li><a href="/karelia-labs/products/qa-knowledge-base/">Q&amp;A Knowledge Base</a></li><li><a href="/karelia-labs/products/word-and-pdf-document-generator/">Word and PDF Document Generator</a></li><li><a href="/karelia-labs/products/gridwright/">Gridwright</a></li><li><a href="/karelia-labs/products/lexiwright/">Lexiwright</a></li><li><a href="/karelia-labs/products/brandwright/">Brandwright</a></li><li><a href="/karelia-labs/products/budgetwright/">Budgetwright</a></li><li><a href="/karelia-labs/products/assetwright/">Assetwright</a></li><li><a href="/karelia-labs/products/vaultwright/">Vaultwright</a></li><li><a href="/karelia-labs/products/agentwright/">Agentwright</a></li><li><a href="/karelia-labs/products/karelia-translate/">Karelia Translate</a></li><li><a href="/karelia-labs/products/karelia-trash/">Karelia Trash</a></li><li><a href="/karelia-labs/products/karelia-spreadsheet/">Karelia Spreadsheet</a></li><li><a href="/karelia-labs/products/karelia-conversions/">Karelia Conversions</a></li><li><a href="/karelia-labs/products/karelia-tickets/">Karelia Tickets</a></li><li><a href="/karelia-labs/products/karelia-folder-permissions/">Karelia Folder Permissions</a></li><li><a href="/karelia-labs/products/karelia-scheduled-changes/">Karelia Scheduled Changes</a></li><li><a href="/karelia-labs/products/karelia-sso/">Karelia SSO</a></li><li><a href="/karelia-labs/products/karelia-pdf-generator/">Karelia PDF Generator</a></li></ul></div>
+<div><h2>Karelia Labs</h2><ul><li><a href="/karelia-labs/support/">Support</a></li><li><a href="/karelia-labs/security/">Security</a></li><li><a href="/karelia-labs/legal/">Legal</a></li><li><a href="/karelia-labs/buy-by-invoice/">Buy by invoice</a></li><li><a href="https://karelialabs.gumroad.com/subscribe">Deals by email</a></li><li><a href="https://karelialabs.com/tools">All tools at karelialabs.com</a></li><li><a href="mailto:support@karelialabs.atlassian.net">support@karelialabs.atlassian.net</a></li></ul></div>
+</div><div class="wrap footer-base"><p>&copy; 2026 Karelia Labs</p><p>Atlassian, Confluence, Jira and Forge are trademarks of Atlassian. Microsoft, Word and Excel are trademarks of Microsoft Corporation. Flarum, Statamic and the other names on this site belong to their owners. Karelia Labs is an independent vendor and is not affiliated with, endorsed by or sponsored by any of them.</p></div></footer>
+</body>
+</html>

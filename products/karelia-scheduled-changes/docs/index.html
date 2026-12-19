@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karelia Scheduled Changes documentation | Karelia Labs</title>
+<meta name="description" content="Getting started with Karelia Scheduled Changes, how its features work and what its limits are.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D0208" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F6F3" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/karelia-scheduled-changes/docs/">
+<link rel="icon" href="/karelia-labs/favicon.ico" sizes="48x48">
+<link rel="icon" href="/karelia-labs/assets/logo/icon-dark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/karelia-labs/assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/karelia-labs/assets/site-8b71698148.css">
+<meta property="og:site_name" content="Karelia Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karelia Scheduled Changes documentation | Karelia Labs">
+<meta property="og:description" content="Getting started with Karelia Scheduled Changes, how its features work and what its limits are.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/karelia-scheduled-changes/docs/">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/assets/og.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/karelia-labs/" aria-label="Karelia Labs, home"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture></a><nav class="nav" aria-label="Main"><a href="/karelia-labs/products/" aria-current="page">Products</a><a href="/karelia-labs/support/">Support</a><a href="/karelia-labs/security/">Security</a><a href="/karelia-labs/legal/">Legal</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div class="pband"><div class="wrap pband-inner"><a class="pband-name" href="/karelia-labs/products/karelia-scheduled-changes/"><img class="logo" src="/karelia-labs/assets/products/karelia-scheduled-changes.svg" alt="" width="144" height="144"><span class="t">Karelia Scheduled Changes</span></a><span class="pband-sub">Scheduled changes for Statamic entries</span></div></div><nav class="tabs" aria-label="Karelia Scheduled Changes"><div class="wrap"><ul><li><a href="/karelia-labs/products/karelia-scheduled-changes/">Overview</a></li><li><a href="/karelia-labs/products/karelia-scheduled-changes/docs/" aria-current="page">Documentation</a></li><li><a href="/karelia-labs/products/karelia-scheduled-changes/support/">Support</a></li><li><a href="/karelia-labs/products/karelia-scheduled-changes/security/">Security</a></li><li><a href="/karelia-labs/products/karelia-scheduled-changes/privacy/">Privacy</a></li><li><a href="/karelia-labs/products/karelia-scheduled-changes/eula/">EULA</a></li></ul></div></nav>
+<div class="wrap page-head"><h1>Documentation</h1><p class="lead">Getting started, features and limits of Karelia Scheduled Changes.</p></div>
+
+<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#set-up-the-scheduler">Set up the scheduler</a></li><li><a href="#schedule-a-change">Schedule a change</a></li><li><a href="#move-or-cancel-a-change">Move or cancel a change</a></li><li><a href="#what-a-change-holds">What a change holds</a></li><li><a href="#with-revisions-on">With revisions on</a></li><li><a href="#who-can-schedule">Who can schedule</a></li><li><a href="#if-a-change-cannot-be-applied">If a change cannot be applied</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
+<ul>
+<li>Statamic 6.45 or later, on PHP 8.3 or later.</li>
+<li><strong>Statamic Core or Pro.</strong> Pro is not needed.</li>
+<li>Laravel&#39;s scheduler running on the server: one cron line, see below. Without it, changes still go live, with the first request after their time.</li>
+<li>Composer on the server or in your deployment.</li>
+</ul>
+<h2 id="install">Install</h2>
+<ol>
+<li>In the folder where your site is installed, run:</li>
+</ol>
+<pre tabindex="0"><code class="language-bash">composer require karelialabs/statamic-scheduled-changes
+</code></pre>
+<ol start="2">
+<li>For the live site, you need a licence from the Statamic Marketplace, attached to the site in your statamic.com account as with any paid addon. Version 1.0.0 was released on 19 December 2026 and is not listed on the Marketplace yet. Local and staging copies of the site need no licence.</li>
+</ol>
+<p>The <strong>Schedule changes</strong> field appears in the sidebar of published entries, and <strong>Scheduled Changes</strong> appears under <strong>Content</strong> in the Control Panel.</p>
+<h2 id="set-up-the-scheduler">Set up the scheduler</h2>
+<p>Add Laravel&#39;s scheduler to your server&#39;s crontab, if your site does not run it already:</p>
+<pre tabindex="0"><code>* * * * * cd /path-to-your-site &amp;&amp; php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1
+</code></pre>
+<p>The addon puts its own task, <code>scheduled-changes:apply</code>, on the schedule every minute. <code>php artisan schedule:list</code> shows it. You can also run <code>php artisan scheduled-changes:apply</code> yourself to put due changes live at once.</p>
+<p>As long as the scheduler has not run in the last five minutes, the <strong>Scheduled Changes</strong> page shows a warning with the line for your site.</p>
+<h2 id="schedule-a-change">Schedule a change</h2>
+<ol>
+<li>Open a published entry and make your changes.</li>
+<li>Under <strong>Schedule changes</strong> in the sidebar, choose a date and time.</li>
+<li>Save. The form shows the live entry again, and the sidebar lists the change.</li>
+</ol>
+<p>Leave the time empty to save as usual: the change goes live at once.</p>
+<p>Times are chosen and shown in each person&#39;s own time zone, to the minute, and must be in the future. With the scheduler running, a change goes live within a minute of its time.</p>
+<h2 id="move-or-cancel-a-change">Move or cancel a change</h2>
+<p><strong>Content → Scheduled Changes</strong> lists every upcoming change by time, with each field&#39;s value now and after the change, who scheduled it and when.</p>
+<ul>
+<li><strong>Move</strong> picks a new time for a change.</li>
+<li><strong>Cancel</strong> drops it, leaving the entry as it is.</li>
+<li><em>Edited since</em> marks a field that someone edited after its change was scheduled. The scheduled value replaces that edit at its time, so move or cancel the change first if it should not.</li>
+<li><em>Could not be applied</em> marks a change that could not be saved, with the reason.</li>
+<li><em>View only</em> marks a change you may see but not change.</li>
+</ul>
+<h2 id="what-a-change-holds">What a change holds</h2>
+<ul>
+<li>The fields you changed in that save, with the values you gave them. Statamic validates them when you save, as usual.</li>
+<li>What you changed is compared with the live entry. So a change that puts a value back, such as the normal price after a sale, can only be scheduled once the sale price is live.</li>
+<li>When the time comes, each of those fields gets its scheduled value, also if someone edited that field after the change was scheduled. Other fields are left as they are at that time.</li>
+<li>A new slug and switching the entry off can be scheduled too. Moving an entry to another parent in a structured collection cannot; save that on its own.</li>
+<li>An entry can have several changes. They go live in time order.</li>
+<li>Each localization of an entry has its own changes. A change to the origin also reaches the localizations wherever they use the origin&#39;s value.</li>
+<li>When a change goes live, the entry shows the person who scheduled it as its last editor. The entry is saved through Statamic in the usual way.</li>
+</ul>
+<h2 id="with-revisions-on">With revisions on</h2>
+<p>Revisions are off by default and need Statamic Pro. In a collection that has them on:</p>
+<ul>
+<li>Scheduling and moving a change also need permission to publish entries in that collection.</li>
+<li>Use the button that saves your changes: saving with a time schedules everything in the form that differs from the live entry, your working copy included, and makes no new working copy. <strong>Publish</strong> publishes the working copy at once, as usual.</li>
+<li>When the change goes live, it is added to the entry&#39;s revision history as <em>Scheduled change</em>.</li>
+<li>A working copy last saved before the change was scheduled went live with it, so it is removed. A working copy saved later keeps its own edits and takes the scheduled values in the fields it left unchanged, so publishing it later does not undo the change.</li>
+</ul>
+<h2 id="who-can-schedule">Who can schedule</h2>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">What</th><th scope="col">Who</th></tr></thead><tbody><tr><td data-label="What">Schedule a change, or move one</td><td data-label="Who">People who may edit the entry, and with revisions on, publish it. People without it do not get the field</td></tr><tr><td data-label="What">Cancel a change</td><td data-label="Who">People who may edit the entry</td></tr><tr><td data-label="What">See a change on <strong>Content → Scheduled Changes</strong></td><td data-label="Who">People who may view the entry, and on a multisite install have access to its site. Changes they may see but not change are marked <em>View only</em></td></tr></tbody></table></div>
+<p>Permissions are checked when a change is scheduled, moved or cancelled. A change goes live at its time even if the person who scheduled it has lost access since, so cancel it if it should not.</p>
+<h2 id="if-a-change-cannot-be-applied">If a change cannot be applied</h2>
+<p>If a change cannot be saved, for example because another addon stops the save, it stays on the list marked <em>Could not be applied</em>, the reason is written to your site&#39;s log, and the scheduler tries again every minute until it goes live or you move or cancel it.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>Only published entries.</strong> A draft does not get the field: keep working on it and publish it when it is ready.</li>
+<li><strong>Without the scheduler</strong>, a due change goes live with the next request to the site, on the front end or in the Control Panel, and that request waits for the save. Pages served from full-measure static caching never reach PHP, so on such a site set up the cron line.</li>
+<li><strong>Changes are stored as files</strong>, one YAML file per change in <code>storage/statamic/scheduled-changes</code>. Keep that folder when you deploy, as you keep the rest of <code>storage</code>.</li>
+<li><strong>Deleted entries</strong> take their scheduled changes with them.</li>
+<li><strong>Nothing changes for visitors before the time</strong>, so your templates, the REST API and GraphQL show the live entry until the change goes live.</li>
+<li><strong>Not tested:</strong> entries stored in a database instead of files, and Statamic&#39;s experimental autosave.</li>
+<li><strong>Nothing leaves your server.</strong> The addon has no telemetry and never contacts us. It writes to your site&#39;s log only when something needs attention, such as a change that cannot be applied or whose entry no longer exists.</li>
+</ul>
+<h2 id="privacy">Privacy</h2>
+<p>A scheduled change holds the new and the previous values of the fields it changes and the ID of the user who scheduled it, until it goes live, is cancelled or its entry is deleted. It contains personal data only if the entry does. The addon keeps no record of visitors. The <a href="/karelia-labs/products/karelia-scheduled-changes/privacy/">privacy policy</a> and the <a href="/karelia-labs/products/karelia-scheduled-changes/security/">security page</a> have the details.</p>
+<h2 id="remove-the-addon">Remove the addon</h2>
+<pre tabindex="0"><code class="language-bash">composer remove karelialabs/statamic-scheduled-changes
+</code></pre>
+<p>Changes that have not gone live never will. They stay in <code>storage/statamic/scheduled-changes</code> until you delete that folder.</p>
+<h2 id="need-help">Need help?</h2>
+<p>See the <a href="/karelia-labs/products/karelia-scheduled-changes/support/">support page</a>, or write to the support address there with your Statamic version and the addon version.</p>
+</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#set-up-the-scheduler">Set up the scheduler</a></li><li><a href="#schedule-a-change">Schedule a change</a></li><li><a href="#move-or-cancel-a-change">Move or cancel a change</a></li><li><a href="#what-a-change-holds">What a change holds</a></li><li><a href="#with-revisions-on">With revisions on</a></li><li><a href="#who-can-schedule">Who can schedule</a></li><li><a href="#if-a-change-cannot-be-applied">If a change cannot be applied</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture><p>Apps for Confluence, Jira, Flarum and Statamic, built to run inside the platform you already use.</p></div>
+<div><h2>Products</h2><ul><li><a href="/karelia-labs/products/treewright/">Treewright</a></li><li><a href="/karelia-labs/products/specfold/">Specfold</a></li><li><a href="/karelia-labs/products/qa-knowledge-base/">Q&amp;A Knowledge Base</a></li><li><a href="/karelia-labs/products/word-and-pdf-document-generator/">Word and PDF Document Generator</a></li><li><a href="/karelia-labs/products/gridwright/">Gridwright</a></li><li><a href="/karelia-labs/products/lexiwright/">Lexiwright</a></li><li><a href="/karelia-labs/products/brandwright/">Brandwright</a></li><li><a href="/karelia-labs/products/budgetwright/">Budgetwright</a></li><li><a href="/karelia-labs/products/assetwright/">Assetwright</a></li><li><a href="/karelia-labs/products/vaultwright/">Vaultwright</a></li><li><a href="/karelia-labs/products/agentwright/">Agentwright</a></li><li><a href="/karelia-labs/products/karelia-translate/">Karelia Translate</a></li><li><a href="/karelia-labs/products/karelia-trash/">Karelia Trash</a></li><li><a href="/karelia-labs/products/karelia-spreadsheet/">Karelia Spreadsheet</a></li><li><a href="/karelia-labs/products/karelia-conversions/">Karelia Conversions</a></li><li><a href="/karelia-labs/products/karelia-tickets/">Karelia Tickets</a></li><li><a href="/karelia-labs/products/karelia-folder-permissions/">Karelia Folder Permissions</a></li><li><a href="/karelia-labs/products/karelia-scheduled-changes/">Karelia Scheduled Changes</a></li><li><a href="/karelia-labs/products/karelia-sso/">Karelia SSO</a></li><li><a href="/karelia-labs/products/karelia-pdf-generator/">Karelia PDF Generator</a></li></ul></div>
+<div><h2>Karelia Labs</h2><ul><li><a href="/karelia-labs/support/">Support</a></li><li><a href="/karelia-labs/security/">Security</a></li><li><a href="/karelia-labs/legal/">Legal</a></li><li><a href="/karelia-labs/buy-by-invoice/">Buy by invoice</a></li><li><a href="https://karelialabs.gumroad.com/subscribe">Deals by email</a></li><li><a href="https://karelialabs.com/tools">All tools at karelialabs.com</a></li><li><a href="mailto:support@karelialabs.atlassian.net">support@karelialabs.atlassian.net</a></li></ul></div>
+</div><div class="wrap footer-base"><p>&copy; 2026 Karelia Labs</p><p>Atlassian, Confluence, Jira and Forge are trademarks of Atlassian. Microsoft, Word and Excel are trademarks of Microsoft Corporation. Flarum, Statamic and the other names on this site belong to their owners. Karelia Labs is an independent vendor and is not affiliated with, endorsed by or sponsored by any of them.</p></div></footer>
+</body>
+</html>
