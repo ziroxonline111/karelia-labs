@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karelia Translation Export documentation | Karelia Labs</title>
+<meta name="description" content="Getting started with Karelia Translation Export, how its features work and what its limits are.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D0208" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F6F3" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/karelia-translation-export/docs/">
+<link rel="icon" href="/karelia-labs/favicon.ico" sizes="48x48">
+<link rel="icon" href="/karelia-labs/assets/logo/icon-dark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/karelia-labs/assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/karelia-labs/assets/site-8b71698148.css">
+<meta property="og:site_name" content="Karelia Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karelia Translation Export documentation | Karelia Labs">
+<meta property="og:description" content="Getting started with Karelia Translation Export, how its features work and what its limits are.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/karelia-translation-export/docs/">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/assets/og.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/karelia-labs/" aria-label="Karelia Labs, home"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture></a><nav class="nav" aria-label="Main"><a href="/karelia-labs/products/" aria-current="page">Products</a><a href="/karelia-labs/support/">Support</a><a href="/karelia-labs/security/">Security</a><a href="/karelia-labs/legal/">Legal</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div class="pband"><div class="wrap pband-inner"><a class="pband-name" href="/karelia-labs/products/karelia-translation-export/"><img class="logo" src="/karelia-labs/assets/products/karelia-translation-export.svg" alt="" width="144" height="144"><span class="t">Karelia Translation Export</span></a><span class="pband-sub">Translation export and import for Statamic entries</span></div></div><nav class="tabs" aria-label="Karelia Translation Export"><div class="wrap"><ul><li><a href="/karelia-labs/products/karelia-translation-export/">Overview</a></li><li><a href="/karelia-labs/products/karelia-translation-export/docs/" aria-current="page">Documentation</a></li><li><a href="/karelia-labs/products/karelia-translation-export/support/">Support</a></li><li><a href="/karelia-labs/products/karelia-translation-export/security/">Security</a></li><li><a href="/karelia-labs/products/karelia-translation-export/privacy/">Privacy</a></li><li><a href="/karelia-labs/products/karelia-translation-export/eula/">EULA</a></li></ul></div></nav>
+<div class="wrap page-head"><h1>Documentation</h1><p class="lead">Getting started, features and limits of Karelia Translation Export.</p></div>
+
+<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#export">Export</a></li><li><a href="#what-is-exported">What is exported</a></li><li><a href="#translating">Translating</a></li><li><a href="#import">Import</a></li><li><a href="#how-the-text-goes-back-in">How the text goes back in</a></li><li><a href="#who-can-do-what">Who can do what</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
+<ul>
+<li><strong>Statamic Pro</strong> 6.45 or later, with at least two sites. Multisite is a Pro feature, and with one site there is nothing to translate into.</li>
+<li>PHP 8.3 or later, with the <code>dom</code>, <code>libxml</code> and <code>zip</code> extensions. They are in most PHP builds.</li>
+<li>Composer on the server or in your deployment.</li>
+</ul>
+<h2 id="install">Install</h2>
+<ol>
+<li>In the folder where your site is installed, run:</li>
+</ol>
+<pre tabindex="0"><code class="language-bash">composer require karelialabs/statamic-translation-export
+</code></pre>
+<ol start="2">
+<li>For the live site, you need a licence from the Statamic Marketplace, attached to the site in your statamic.com account as with any paid addon. Version 1.0.0 was released on 20 December 2026 and is not listed on the Marketplace yet. Local and staging copies of the site need no licence.</li>
+</ol>
+<p><strong>Translation Export</strong> appears under <strong>Tools</strong> in the Control Panel for super users. To give it to others, tick <strong>Export entries for translation and import translated files</strong> on their role, under <em>Translation Export</em>.</p>
+<h2 id="export">Export</h2>
+<ol>
+<li>Open <strong>Tools → Translation Export</strong> and choose <strong>New export</strong>.</li>
+<li>Choose the site to translate from and the sites to translate into.</li>
+<li>Choose a collection and tick entries. You can tick entries in several collections before you export. Each entry shows whether it is already translated in the chosen sites.</li>
+<li>Choose <strong>XLIFF 1.2</strong> or <strong>CSV</strong> and select <strong>Export</strong>. The download starts, and the summary lists the fields that were not exported.</li>
+</ol>
+<p>You get one file per language, zipped when there are several. The export is listed under <strong>Tools → Translation Export</strong>, where each language&#39;s file can be downloaded again.</p>
+<h2 id="what-is-exported">What is exported</h2>
+<ul>
+<li>Fields marked <em>localizable</em> in the blueprint, of the types text, textarea, markdown and Bard, also inside Replicator, Grid, Group and Bard sets.</li>
+<li>Other localizable fields, such as numbers, toggles, selects and the slug, are listed in the export summary and stay as they are.</li>
+<li>Each paragraph and heading in Bard, also in lists and quotes, is one segment. Bold, italic, links and other marks are XLIFF inline tags around the words they belong to, and line breaks are standalone tags. Link addresses stay on your site.</li>
+<li>A markdown field is one segment, with its markdown signs (such as <code>-</code> before a list item) for the translator to keep.</li>
+<li>Existing translations are filled in in the file, marked for review, so a translator can update a translation instead of starting over.</li>
+<li>Not exported: globals, taxonomy terms, navigation and asset fields, Bard fields saved as HTML, and code blocks in Bard.</li>
+</ul>
+<h2 id="translating">Translating</h2>
+<p><strong>XLIFF.</strong> Send each language&#39;s <code>.xlf</code> file as it is. Translators fill in the <code>&lt;target&gt;</code> of each unit and keep the inline tags (such as <code>&lt;g id=&quot;1&quot;&gt;…&lt;/g&gt;</code>) around the words they belong to. The <code>original</code> attribute of <code>&lt;file&gt;</code> identifies the export: leave it as it is. A unit can be left without a translation.</p>
+<p><strong>CSV.</strong> Open the file in a spreadsheet and write the translation in the <strong>target</strong> column. Keep the <strong>unit</strong> and <strong>job</strong> columns and the first row. The file can be saved with commas, semicolons or tabs, in UTF-8 or UTF-16. Formatting appears as the same inline tags as in XLIFF; keep them around the right words. Every cell is in quotes. A cell that a spreadsheet would run as a formula (starting with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, a tab or a carriage return) starts with an apostrophe in the file, and the import removes it again. Open the file with commas as the separator (in Excel: <em>Data → From Text/CSV</em>): a spreadsheet app that splits on semicolons or tabs, as many do in Europe, can split a cell at a semicolon or tab in its text.</p>
+<h2 id="import">Import</h2>
+<ol>
+<li>Open <strong>Tools → Translation Export</strong> and choose <strong>Import translation</strong>.</li>
+<li>Upload one language file. A zip from the export needs to be unzipped first.</li>
+<li>Check the preview. Each changed field is ticked, except fields whose source text changed after the export and fields where a translation adds HTML or a link the source text does not have. Tick or untick fields as you like. The preview also says which entries will be saved as working copies, and why an entry cannot be imported.</li>
+<li>Select <strong>Apply</strong>. Only the ticked fields are written, into that file&#39;s site only.</li>
+</ol>
+<p>The preview shows each field&#39;s current text next to the translation in the file, with its formatting. It warns about source text that changed after the export, entries deleted since, segments that are missing or left empty, and translations that add HTML or a link the source text does not have. Nothing is saved until you apply.</p>
+<p>The import is added to the export in the list, and the file you uploaded is kept with it.</p>
+<h2 id="how-the-text-goes-back-in">How the text goes back in</h2>
+<ul>
+<li><strong>Into an existing translation</strong> laid out like the export (the same paragraphs, sets and rows), only the segments whose text differs are replaced. Everything else in the field stays as it is.</li>
+<li><strong>Into a translation laid out differently</strong> since the export, the field gets the layout of the exported source, with the translation in it. The preview warns about this.</li>
+<li><strong>Into a new translation</strong>, the field gets the layout of the exported source. Segments without a translation keep the source text.</li>
+<li><strong>New localizations are drafts</strong>, so nothing goes live before someone publishes it. With <code>publish_new_localizations</code> on, they are published for people who may publish entries in the collection, and saved as drafts for everyone else. Their origin is the exported entry, or the root entry when the collection&#39;s origin setting is <em>root</em>. Like a localization made in the Control Panel, they get the source entry&#39;s slug: change it in the entry if each language should have its own URL.</li>
+<li><strong>Saving</strong> works like saving in the Control Panel: Statamic&#39;s events run, and the entry shows the importing person as its last editor. With revisions on:<ul>
+<li>For people who may publish the entry, the import saves the entry itself, so a published translation shows the new text at once. If the entry has a working copy with unpublished changes, the preview warns: the import leaves the working copy as it is, and publishing it later would replace the imported text.</li>
+<li>For everyone else, the import into a published entry is saved as a working copy, and the published text stays until someone who may publish the entry publishes it. If the entry already has a working copy, it is not imported, because the import would replace that copy; the preview says so.</li>
+<li>Drafts are saved directly, as in the Control Panel.</li>
+</ul>
+</li>
+<li><strong>Text fields</strong> keep the spaces around their text.</li>
+<li><strong>Text, textarea and markdown fields are saved as they are in the file.</strong> A translation that adds HTML tags, or a <code>javascript:</code>, <code>vbscript:</code> or <code>data:</code> link, that the source text does not have is flagged in the preview and not ticked. Check it before you tick it.</li>
+<li><strong>A file imported as it was exported changes nothing.</strong> We test this byte for byte, for XLIFF and CSV.</li>
+</ul>
+<h2 id="who-can-do-what">Who can do what</h2>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">What</th><th scope="col">Who</th></tr></thead><tbody><tr><td data-label="What">Use Translation Export</td><td data-label="Who">People with the permission <em>Export entries for translation and import translated files</em>, and super users</td></tr><tr><td data-label="What">Export</td><td data-label="Who">Access to the source site and to each target site, and permission to view each entry</td></tr><tr><td data-label="What">Import</td><td data-label="Who">Access to the file&#39;s site, and permission to edit each entry in that site. Entries the person may not edit are shown without their current text and cannot be applied. Entries the person may not view are shown only as <em>You may not view this entry</em>, without title, state or link, and are not imported. With revisions on, a published entry is imported as a working copy for people who may not publish it</td></tr><tr><td data-label="What">See an export in the list and download its files</td><td data-label="Who">Access to its sites and permission to view all its entries. For an entry deleted since the export, permission to view entries in its collection; if the collection was deleted too, only super users</td></tr><tr><td data-label="What">Delete an export</td><td data-label="Who">The person who made it, as long as they may still see it, or a super user</td></tr></tbody></table></div>
+<p>These checks run on the server. For an import, they run when the preview is made and again on Apply. The list shows who made each export by name; super users also see the email address.</p>
+<h2 id="configuration">Configuration</h2>
+<p>To change the defaults, publish the config file:</p>
+<pre tabindex="0"><code class="language-bash">php artisan vendor:publish --tag=statamic-translation-export-config
+</code></pre>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Key</th><th scope="col">Default</th><th scope="col">What it sets</th></tr></thead><tbody><tr><td data-label="Key"><code>path</code></td><td data-label="Default"><code>storage/statamic/translation-export</code></td><td data-label="What it sets">Where exports, their files and imported files are kept</td></tr><tr><td data-label="Key"><code>max_upload_kb</code></td><td data-label="Default"><code>10240</code></td><td data-label="What it sets">The largest file that can be imported</td></tr><tr><td data-label="Key"><code>max_segments</code></td><td data-label="Default"><code>20000</code></td><td data-label="What it sets">The most segments one imported file may contain</td></tr><tr><td data-label="Key"><code>publish_new_localizations</code></td><td data-label="Default"><code>false</code></td><td data-label="What it sets">Publish new localizations straight away, for people who may publish entries in the collection, instead of saving them as drafts</td></tr></tbody></table></div>
+<p>PHP&#39;s own <code>upload_max_filesize</code> and <code>post_max_size</code> also limit uploads.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>Entries only.</strong> Globals, taxonomy terms, navigation and asset fields are not exported.</li>
+<li><strong>One language per file.</strong> A file contains one target site, and an import reads one file.</li>
+<li><strong>Up to 2,000 entries per export.</strong> Export larger collections in parts.</li>
+<li><strong>Files are tied to your app key.</strong> Each file is signed with the site&#39;s <code>APP_KEY</code>, so files exported before the key is changed can no longer be imported. Export them again.</li>
+<li><strong>XLIFF 1.2.</strong> XLIFF 2 files are not read.</li>
+<li><strong>UTF-8 or UTF-16.</strong> A file that declares another encoding is refused: save it as UTF-8.</li>
+<li><strong>Up to 2,000 inline tags in one segment.</strong> A file with more is refused; real texts have a handful.</li>
+<li><strong>Link addresses are not in the file.</strong> A link gets the address of the tag it carries: in a new translation that is the source entry&#39;s link, and the links of a translation that was filled in keep their own addresses as long as the translator keeps their tags. To point a link at another language&#39;s page, change it in the entry.</li>
+<li><strong>Files are kept on your site&#39;s disk</strong>, one folder per export in <code>storage/statamic/translation-export</code>: the export record with a copy of the exported fields, the exported files, and the imported files as they were uploaded. They stay until you delete the export. A preview that is never applied is deleted after a day, and an upload whose preview cannot be made is not kept. Keep that folder when you deploy, as you keep the rest of <code>storage</code>.</li>
+<li><strong>Not tested:</strong> entries stored in a database instead of files, and files made by specific translation tools. Our tests write and translate the files themselves.</li>
+<li><strong>Nothing leaves your server.</strong> The addon makes no network requests and has no telemetry.</li>
+</ul>
+<h2 id="privacy">Privacy</h2>
+<p>An export holds a copy of your site&#39;s own text and the user ID of the person who made it, so it contains personal data only if your entries do. Exports, their files and the files imported into them stay in <code>storage/statamic/translation-export</code> until you delete the export. Exported files leave the server only when someone downloads them, so if they contain personal data, have an agreement with your translator that covers it. Nothing is sent to us. The <a href="/karelia-labs/products/karelia-translation-export/privacy/">privacy policy</a> and the <a href="/karelia-labs/products/karelia-translation-export/security/">security page</a> have the details.</p>
+<h2 id="remove-the-addon">Remove the addon</h2>
+<pre tabindex="0"><code class="language-bash">composer remove karelialabs/statamic-translation-export
+</code></pre>
+<p>Translations that were imported stay in your entries. The exports stay in <code>storage/statamic/translation-export</code> until you delete that folder.</p>
+<h2 id="need-help">Need help?</h2>
+<p>See the <a href="/karelia-labs/products/karelia-translation-export/support/">support page</a>, or write to the support address there with your Statamic version and the addon version.</p>
+</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#export">Export</a></li><li><a href="#what-is-exported">What is exported</a></li><li><a href="#translating">Translating</a></li><li><a href="#import">Import</a></li><li><a href="#how-the-text-goes-back-in">How the text goes back in</a></li><li><a href="#who-can-do-what">Who can do what</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture><p>Apps for Confluence, Jira, Flarum and Statamic, built to run inside the platform you already use.</p></div>
+<div><h2>Products</h2><ul><li><a href="/karelia-labs/products/treewright/">Treewright</a></li><li><a href="/karelia-labs/products/specfold/">Specfold</a></li><li><a href="/karelia-labs/products/qa-knowledge-base/">Q&amp;A Knowledge Base</a></li><li><a href="/karelia-labs/products/word-and-pdf-document-generator/">Word and PDF Document Generator</a></li><li><a href="/karelia-labs/products/gridwright/">Gridwright</a></li><li><a href="/karelia-labs/products/lexiwright/">Lexiwright</a></li><li><a href="/karelia-labs/products/brandwright/">Brandwright</a></li><li><a href="/karelia-labs/products/budgetwright/">Budgetwright</a></li><li><a href="/karelia-labs/products/assetwright/">Assetwright</a></li><li><a href="/karelia-labs/products/vaultwright/">Vaultwright</a></li><li><a href="/karelia-labs/products/agentwright/">Agentwright</a></li><li><a href="/karelia-labs/products/karelia-translate/">Karelia Translate</a></li><li><a href="/karelia-labs/products/karelia-trash/">Karelia Trash</a></li><li><a href="/karelia-labs/products/karelia-spreadsheet/">Karelia Spreadsheet</a></li><li><a href="/karelia-labs/products/karelia-conversions/">Karelia Conversions</a></li><li><a href="/karelia-labs/products/karelia-tickets/">Karelia Tickets</a></li><li><a href="/karelia-labs/products/karelia-folder-permissions/">Karelia Folder Permissions</a></li><li><a href="/karelia-labs/products/karelia-scheduled-changes/">Karelia Scheduled Changes</a></li><li><a href="/karelia-labs/products/karelia-sso/">Karelia SSO</a></li><li><a href="/karelia-labs/products/karelia-pdf-generator/">Karelia PDF Generator</a></li><li><a href="/karelia-labs/products/karelia-translation-export/">Karelia Translation Export</a></li></ul></div>
+<div><h2>Karelia Labs</h2><ul><li><a href="/karelia-labs/support/">Support</a></li><li><a href="/karelia-labs/security/">Security</a></li><li><a href="/karelia-labs/legal/">Legal</a></li><li><a href="/karelia-labs/buy-by-invoice/">Buy by invoice</a></li><li><a href="https://karelialabs.gumroad.com/subscribe">Deals by email</a></li><li><a href="https://karelialabs.com/tools">All tools at karelialabs.com</a></li><li><a href="mailto:support@karelialabs.atlassian.net">support@karelialabs.atlassian.net</a></li></ul></div>
+</div><div class="wrap footer-base"><p>&copy; 2026 Karelia Labs</p><p>Atlassian, Confluence, Jira and Forge are trademarks of Atlassian. Microsoft, Word and Excel are trademarks of Microsoft Corporation. Flarum, Statamic and the other names on this site belong to their owners. Karelia Labs is an independent vendor and is not affiliated with, endorsed by or sponsored by any of them.</p></div></footer>
+</body>
+</html>
