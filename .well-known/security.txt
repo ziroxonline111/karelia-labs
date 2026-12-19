@@ -1,5 +1,5 @@
 Contact: mailto:support@karelialabs.atlassian.net
-Expires: 2027-12-15T23:32:45.655Z
+Expires: 2027-12-18T18:02:21.539Z
 Preferred-Languages: en
 Canonical: https://ziroxonline111.github.io/karelia-labs/.well-known/security.txt
 Policy: https://ziroxonline111.github.io/karelia-labs/security/

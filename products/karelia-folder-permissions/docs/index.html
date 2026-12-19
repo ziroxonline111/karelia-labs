@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karelia Folder Permissions documentation | Karelia Labs</title>
+<meta name="description" content="Getting started with Karelia Folder Permissions, how its features work and what its limits are.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D0208" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F6F3" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://ziroxonline111.github.io/karelia-labs/products/karelia-folder-permissions/docs/">
+<link rel="icon" href="/karelia-labs/favicon.ico" sizes="48x48">
+<link rel="icon" href="/karelia-labs/assets/logo/icon-dark.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/karelia-labs/assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/karelia-labs/assets/site-8b71698148.css">
+<meta property="og:site_name" content="Karelia Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karelia Folder Permissions documentation | Karelia Labs">
+<meta property="og:description" content="Getting started with Karelia Folder Permissions, how its features work and what its limits are.">
+<meta property="og:url" content="https://ziroxonline111.github.io/karelia-labs/products/karelia-folder-permissions/docs/">
+<meta property="og:image" content="https://ziroxonline111.github.io/karelia-labs/assets/og.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/karelia-labs/" aria-label="Karelia Labs, home"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture></a><nav class="nav" aria-label="Main"><a href="/karelia-labs/products/" aria-current="page">Products</a><a href="/karelia-labs/support/">Support</a><a href="/karelia-labs/security/">Security</a><a href="/karelia-labs/legal/">Legal</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div class="pband"><div class="wrap pband-inner"><a class="pband-name" href="/karelia-labs/products/karelia-folder-permissions/"><img class="logo" src="/karelia-labs/assets/products/karelia-folder-permissions.svg" alt="" width="144" height="144"><span class="t">Karelia Folder Permissions</span></a><span class="pband-sub">Folder permissions for Statamic assets</span></div></div><nav class="tabs" aria-label="Karelia Folder Permissions"><div class="wrap"><ul><li><a href="/karelia-labs/products/karelia-folder-permissions/">Overview</a></li><li><a href="/karelia-labs/products/karelia-folder-permissions/docs/" aria-current="page">Documentation</a></li><li><a href="/karelia-labs/products/karelia-folder-permissions/support/">Support</a></li><li><a href="/karelia-labs/products/karelia-folder-permissions/security/">Security</a></li><li><a href="/karelia-labs/products/karelia-folder-permissions/privacy/">Privacy</a></li><li><a href="/karelia-labs/products/karelia-folder-permissions/eula/">EULA</a></li></ul></div></nav>
+<div class="wrap page-head"><h1>Documentation</h1><p class="lead">Getting started, features and limits of Karelia Folder Permissions.</p></div>
+
+<div class="wrap doc"><details class="toc toc-m"><summary>On this page</summary><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#add-your-first-rule">Add your first rule</a></li><li><a href="#the-three-levels">The three levels</a></li><li><a href="#how-rules-combine">How rules combine</a></li><li><a href="#one-folder-per-site">One folder per site</a></li><li><a href="#see-who-sees-what">See who sees what</a></li><li><a href="#who-can-change-the-rules">Who can change the rules</a></li><li><a href="#what-the-rules-cover">What the rules cover</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#if-the-rules-cannot-be-read">If the rules cannot be read</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></details><article class="prose"><h2 id="what-you-need">What you need</h2>
+<ul>
+<li>Statamic 6.30 or later, on PHP 8.3 or later.</li>
+<li><strong>Statamic Pro.</strong> Roles and user groups are a Pro feature, and the rules are written for them.</li>
+<li>Composer on the server or in your deployment.</li>
+</ul>
+<h2 id="install">Install</h2>
+<ol>
+<li>In the folder where your site is installed, run:</li>
+</ol>
+<pre tabindex="0"><code class="language-bash">composer require karelialabs/statamic-folder-permissions
+</code></pre>
+<ol start="2">
+<li>Buy a licence on the Statamic Marketplace and attach it to your site in your statamic.com account, as with any paid addon. Local and staging copies of the site need no licence.</li>
+</ol>
+<p><strong>Folder Permissions</strong> appears under <strong>Tools</strong> in the Control Panel. Nothing changes for anyone until you add a rule.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Statamic gives permissions per asset container: whoever may view a container sees every folder in it. Karelia Folder Permissions adds rules per folder.</p>
+<ul>
+<li>A rule is for one or more roles or user groups, in one asset container, on one folder and everything inside it.</li>
+<li>A role or user group with at least one rule for a container only sees what its rules allow there. Containers without a rule for it are not affected.</li>
+<li>Rules only take access away. Statamic&#39;s own permissions, such as <em>Upload</em> or <em>Delete</em>, still decide what someone may do inside the folders they can reach.</li>
+</ul>
+<h2 id="add-your-first-rule">Add your first rule</h2>
+<ol>
+<li>Under <strong>Users → Roles</strong>, give the role Statamic&#39;s usual permissions for the container, such as <em>View</em>, <em>Upload</em> and <em>Edit</em>.</li>
+<li>Open <strong>Tools → Folder Permissions</strong> and click <strong>Edit rules</strong>.</li>
+<li>Click <strong>Add rule</strong> and choose the roles or user groups, the asset container, the folder and the access.</li>
+<li>Save, and go back to <strong>Tools → Folder Permissions</strong> to see the result for that role.</li>
+</ol>
+<p>An example for a role called <em>North team</em>:</p>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Folder</th><th scope="col">Access</th><th scope="col">What the north team gets</th></tr></thead><tbody><tr><td data-label="Folder"><code>regions/north</code></td><td data-label="Access">Full access</td><td data-label="What the north team gets">Works in <code>regions/north</code> and every folder inside it</td></tr><tr><td data-label="Folder"><code>brand</code></td><td data-label="Access">View only</td><td data-label="What the north team gets">Sees and uses the brand files, but cannot upload, change or delete them</td></tr><tr><td data-label="Folder"><code>regions/north/contracts</code></td><td data-label="Access">Hidden</td><td data-label="What the north team gets">Never sees the contracts folder, although <code>regions/north</code> is open</td></tr></tbody></table></div>
+<p>Everything else in that container is hidden from the north team. The folders on the way to <code>regions/north</code> are listed, so they can click their way there, but the files in them stay hidden.</p>
+<h2 id="the-three-levels">The three levels</h2>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Access</th><th scope="col">In that folder and the folders inside it</th></tr></thead><tbody><tr><td data-label="Access"><strong>Full access</strong></td><td data-label="In that folder and the folders inside it">See, upload, edit, rename, move, replace, duplicate, crop and delete files, and create, rename, move and delete folders, as far as their Statamic permissions allow</td></tr><tr><td data-label="Access"><strong>View only</strong></td><td data-label="In that folder and the folders inside it">See the files, open and download them, and choose them in entries. Nothing can be uploaded, changed, moved or deleted</td></tr><tr><td data-label="Access"><strong>Hidden</strong></td><td data-label="In that folder and the folders inside it">Not shown in the asset browser, in search, in the file picker or in the move dialogs. Opening it by its Control Panel address is refused</td></tr></tbody></table></div>
+<p>The overview also shows a fourth state, <strong>Passes through</strong>: a folder that is only listed as the way to an open folder further down. Its own files stay hidden.</p>
+<h2 id="how-rules-combine">How rules combine</h2>
+<ul>
+<li>For each role or group, the most specific rule wins: a rule for <code>regions/north</code> comes before a rule for <code>regions</code>.</li>
+<li>When several of a person&#39;s roles or groups have rules for a container, the most generous result counts.</li>
+<li>A role or group without rules for a container adds nothing there. Once any of a person&#39;s roles or groups has a rule for a container, only the rules decide what that person sees in it.</li>
+<li>Leave <strong>Folder</strong> empty to cover the whole container.</li>
+<li>Folder names are compared without regard to upper and lower case, so a rule for <code>Brand</code> also covers <code>brand</code>.</li>
+<li>Moving or deleting a folder needs full access to the folder, to the folder it is in and to every folder inside it.</li>
+<li>Super admins and people with <em>Configure asset containers</em> are never restricted, so a rule cannot lock out the people who manage the site.</li>
+</ul>
+<h3 id="hide-just-one-folder">Hide just one folder</h3>
+<p>A Hidden rule on its own leaves nothing open in that container, because a role with a rule there only sees what its rules allow. To hide one folder and keep the rest open, give the role two rules:</p>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Folder</th><th scope="col">Access</th></tr></thead><tbody><tr><td data-label="Folder"><em>(empty, the whole container)</em></td><td data-label="Access">Full access</td></tr><tr><td data-label="Folder"><code>legal</code></td><td data-label="Access">Hidden</td></tr></tbody></table></div>
+<h2 id="one-folder-per-site">One folder per site</h2>
+<p>On a multisite install, write <code>{site}</code> in the folder, and it stands for the handle of each site the person has access to. A rule for <code>sites/{site}</code> gives someone with access to the English and German sites the folders <code>sites/en</code> and <code>sites/de</code>, and nothing else in <code>sites</code>.</p>
+<h2 id="see-who-sees-what">See who sees what</h2>
+<p><strong>Tools → Folder Permissions</strong> shows the result of the rules before anyone signs in.</p>
+<ul>
+<li>Choose a role or a user group, or type a person&#39;s email address and click <strong>Check</strong>.</li>
+<li><em>Rules that apply</em> lists every rule that counts, and through which role or group.</li>
+<li>Each container with rules shows its folders as a tree, with the access in each one and a count of each level. Click a folder to open it in the asset browser.</li>
+<li>Containers without rules for the role, group or person are listed separately.</li>
+</ul>
+<p>The page is for super admins and people who may configure asset containers. Checking one person also needs permission to view users. Up to 1,000 folders per container are shown.</p>
+<h2 id="who-can-change-the-rules">Who can change the rules</h2>
+<p>Super admins, people with <em>Configure addons</em>, and people with the addon&#39;s own permission <em>Karelia Folder Permissions settings</em> (under <strong>Users → Roles</strong>, in the Addons group). The <strong>Edit rules</strong> button only shows for them.</p>
+<p>The rules are saved with Statamic&#39;s addon settings, by default in <code>resources/addons/statamic-folder-permissions.yaml</code>, so they can go into git with the rest of your site.</p>
+<h2 id="what-the-rules-cover">What the rules cover</h2>
+<ul>
+<li>The folder listing of the asset browser, with counts and page numbers that leave hidden folders out.</li>
+<li>Search, with or without a search index.</li>
+<li>The file picker in entries, terms, globals and every other asset field.</li>
+<li>Opening a file or a folder by its Control Panel address, downloads, previews and thumbnails.</li>
+<li>Downloading a whole folder, which needs access to the folder and to every folder inside it.</li>
+<li>Uploads, also when a whole folder is dragged in.</li>
+<li>The file actions <em>Edit</em>, <em>Rename</em>, <em>Move</em>, <em>Replace</em>, <em>Reupload</em>, <em>Duplicate</em>, <em>Crop</em> and <em>Delete</em>.</li>
+<li>Creating, renaming, moving and deleting folders, and the folders offered in the move dialogs.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>It protects the Control Panel.</strong> Files in a container with public URLs can still be opened by anyone who has the link, and your templates, the REST API and GraphQL are not affected. Keep private files in a container without public URLs.</li>
+<li><strong>Files already chosen in an entry stay in it.</strong> If an entry uses a file from a folder someone cannot see, the field still shows the file&#39;s name, so saving the entry never drops it. They cannot open that file, pick other files from that folder or upload to it.</li>
+<li><strong>Upload and Create Folder stay visible.</strong> Statamic shows these buttons for the whole container, so they also appear in view-only folders and in folders that are only the way to another. Using them there is refused with a message.</li>
+<li><strong>Other addons</strong> that list files on their own Control Panel pages, without Statamic&#39;s asset browser or permissions, are not covered.</li>
+<li><strong>It builds on Statamic&#39;s own asset screens.</strong> To leave out what someone may not see, it replaces Statamic&#39;s asset browser controller and its two move actions with extended versions, so another addon that replaces the same classes cannot be used alongside it. If a Statamic update changes what those screens send, Folder Permissions refuses the request rather than show too much.</li>
+<li><strong>Nothing leaves your server.</strong> The addon has no telemetry and never contacts us.</li>
+</ul>
+<h2 id="if-the-rules-cannot-be-read">If the rules cannot be read</h2>
+<p>If the settings file cannot be read, for example because a merge conflict was left in it after a git merge, Folder Permissions does not guess. Every asset folder is closed to everyone except super admins and people with <em>Configure asset containers</em> until the file is fixed, and they see a message that asks them to tell their site administrator.</p>
+<p><strong>Tools → Folder Permissions</strong> shows the error and where the file is, and the error is also written to your site&#39;s log. Fix the file by hand: Statamic&#39;s settings page cannot open a file that does not parse. A rule with an access level the addon does not know counts as <strong>Hidden</strong>, so a typo never opens a folder.</p>
+<h2 id="privacy">Privacy</h2>
+<p>The addon stores the rules and nothing else. A rule names roles, user groups, a container and a folder, never a person. The addon writes to your site&#39;s log only when its rules cannot be read. The <a href="/karelia-labs/products/karelia-folder-permissions/privacy/">privacy policy</a> and the <a href="/karelia-labs/products/karelia-folder-permissions/security/">security page</a> have the details.</p>
+<h2 id="remove-the-addon">Remove the addon</h2>
+<pre tabindex="0"><code class="language-bash">composer remove karelialabs/statamic-folder-permissions
+</code></pre>
+<p>Everyone gets their normal Statamic permissions back at once. The rules stay in <code>resources/addons/statamic-folder-permissions.yaml</code> until you delete that file.</p>
+<h2 id="need-help">Need help?</h2>
+<p>See the <a href="/karelia-labs/products/karelia-folder-permissions/support/">support page</a>, or write to the support address there with your Statamic version and the addon version.</p>
+</article><aside class="toc toc-d" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#add-your-first-rule">Add your first rule</a></li><li><a href="#the-three-levels">The three levels</a></li><li><a href="#how-rules-combine">How rules combine</a></li><li><a href="#one-folder-per-site">One folder per site</a></li><li><a href="#see-who-sees-what">See who sees what</a></li><li><a href="#who-can-change-the-rules">Who can change the rules</a></li><li><a href="#what-the-rules-cover">What the rules cover</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#if-the-rules-cannot-be-read">If the rules cannot be read</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove-the-addon">Remove the addon</a></li><li><a href="#need-help">Need help?</a></li></ol></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><picture><source media="(prefers-color-scheme: light)" srcset="/karelia-labs/assets/logo/wordmark-light.svg"><img src="/karelia-labs/assets/logo/wordmark-dark.svg" alt="Karelia Labs" width="1414" height="260"></picture><p>Apps for Confluence, Jira, Flarum and Statamic, built to run inside the platform you already use.</p></div>
+<div><h2>Products</h2><ul><li><a href="/karelia-labs/products/treewright/">Treewright</a></li><li><a href="/karelia-labs/products/specfold/">Specfold</a></li><li><a href="/karelia-labs/products/qa-knowledge-base/">Q&amp;A Knowledge Base</a></li><li><a href="/karelia-labs/products/word-and-pdf-document-generator/">Word and PDF Document Generator</a></li><li><a href="/karelia-labs/products/gridwright/">Gridwright</a></li><li><a href="/karelia-labs/products/lexiwright/">Lexiwright</a></li><li><a href="/karelia-labs/products/brandwright/">Brandwright</a></li><li><a href="/karelia-labs/products/budgetwright/">Budgetwright</a></li><li><a href="/karelia-labs/products/assetwright/">Assetwright</a></li><li><a href="/karelia-labs/products/vaultwright/">Vaultwright</a></li><li><a href="/karelia-labs/products/agentwright/">Agentwright</a></li><li><a href="/karelia-labs/products/karelia-translate/">Karelia Translate</a></li><li><a href="/karelia-labs/products/karelia-trash/">Karelia Trash</a></li><li><a href="/karelia-labs/products/karelia-spreadsheet/">Karelia Spreadsheet</a></li><li><a href="/karelia-labs/products/karelia-conversions/">Karelia Conversions</a></li><li><a href="/karelia-labs/products/karelia-tickets/">Karelia Tickets</a></li><li><a href="/karelia-labs/products/karelia-folder-permissions/">Karelia Folder Permissions</a></li></ul></div>
+<div><h2>Karelia Labs</h2><ul><li><a href="/karelia-labs/support/">Support</a></li><li><a href="/karelia-labs/security/">Security</a></li><li><a href="/karelia-labs/legal/">Legal</a></li><li><a href="/karelia-labs/buy-by-invoice/">Buy by invoice</a></li><li><a href="https://karelialabs.gumroad.com/subscribe">Deals by email</a></li><li><a href="https://karelialabs.com/tools">All tools at karelialabs.com</a></li><li><a href="mailto:support@karelialabs.atlassian.net">support@karelialabs.atlassian.net</a></li></ul></div>
+</div><div class="wrap footer-base"><p>&copy; 2026 Karelia Labs</p><p>Atlassian, Confluence, Jira and Forge are trademarks of Atlassian. Microsoft, Word and Excel are trademarks of Microsoft Corporation. Flarum, Statamic and the other names on this site belong to their owners. Karelia Labs is an independent vendor and is not affiliated with, endorsed by or sponsored by any of them.</p></div></footer>
+</body>
+</html>
