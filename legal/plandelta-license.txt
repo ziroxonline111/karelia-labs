@@ -1,0 +1,16 @@
+PlanDelta – EXPLAIN Diff | End User License Agreement
+Effective 26 December 2026
+
+1. Parties. Karelia Labs is the developer and licensor of PlanDelta. This agreement is between you and Karelia Labs. JetBrains and its affiliates are not parties to this agreement. JetBrains acts as the Marketplace reseller. Its purchase and subscription terms apply separately.
+
+2. License. Subject to this agreement and the terms of your Marketplace confirmation, Karelia Labs grants you a limited, non-exclusive, non-transferable license to install and use PlanDelta for the licensed number of users during the applicable subscription or evaluation period. Each user may use the plugin on their own devices. An organization must obtain a license for each assigned user. Any fallback rights stated in your Marketplace confirmation remain in effect. Evaluation access ends at the end of the trial unless a license is purchased.
+
+3. Ownership and use. Karelia Labs retains all rights in the plugin except those expressly granted here. You retain your rights in your data and reports. You may not resell, sublicense, redistribute, publish, modify, reverse engineer or circumvent the licensing controls of the plugin except to the extent allowed by mandatory law or an applicable third-party license. Bundled third-party components keep their own terms.
+
+4. Operation. Plans are processed locally. You are responsible for permission to use the plans, for checking any report before sharing and for decisions you make from the comparison. Node matching is heuristic. The plugin cannot establish the cause of a performance difference. The host IDE manages license activation.
+
+5. Warranty and liability. To the extent allowed by applicable law, the plugin is provided as is, without warranties of any kind, including fitness for a particular purpose, merchantability and non-infringement. To that extent neither Karelia Labs nor JetBrains or its affiliates is liable for losses arising from use of the plugin or inability to use it, including loss of data or profits. JetBrains and its affiliates have no responsibility to provide support for this plugin. Nothing here excludes mandatory rights or liability that cannot lawfully be limited.
+
+6. Termination. Your right to use the plugin ends when your entitlement ends or if you materially breach these terms and fail to remedy the breach after notice. On termination stop using the plugin and remove copies except to the extent covered by a surviving right. Sections on ownership, liability and mandatory rights survive.
+
+Support and license questions: support@karelialabs.com
