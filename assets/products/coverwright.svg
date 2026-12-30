@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="2 2 36 36">
+  <title>Coverwright</title>
+  <defs>
+    <linearGradient id="s" x1="0" y1="2" x2="0" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="#0B1640"/><stop offset=".55" stop-color="#0D3654"/><stop offset="1" stop-color="#1B6E74"/></linearGradient>
+    <linearGradient id="a" x1="3" y1="0" x2="37" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#9B7BFF"/><stop offset=".38" stop-color="#3FE3A2"/><stop offset=".72" stop-color="#7DF7B0"/><stop offset="1" stop-color="#35C7D6"/></linearGradient>
+    <linearGradient id="f" x1="0" y1="3" x2="0" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#0B1640"/><stop offset=".3" stop-color="#0B1B45" stop-opacity=".78"/><stop offset="1" stop-color="#0D3654" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><rect x="2" y="2" width="36" height="36" rx="8"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect fill="#E9F0F5" stroke="#8FA5B5" stroke-width=".7" x="2.35" y="2.35" width="35.3" height="35.3" rx="7.65"/>
+    <path fill="url(#s)" d="M2 2H38V25H2Z"/>
+    <path fill="url(#a)" d="M2 17.5C7 21 11 18.6 14.5 14.8C18.4 10.6 22.6 9.4 27 12.2C31 14.8 34.6 14.6 38 11.8V2H2Z"/>
+    <path fill="url(#f)" d="M2 17.5C7 21 11 18.6 14.5 14.8C18.4 10.6 22.6 9.4 27 12.2C31 14.8 34.6 14.6 38 11.8V2H2Z"/>
+    <path fill="none" stroke="#D6FFE9" stroke-linecap="round" d="M1.5 17.2C7 21 11 18.6 14.5 14.8C18.4 10.6 22.6 9.4 27 12.2C31 14.8 34.6 14.6 38.5 11.5"/>
+    <path fill="#0A2338" d="M2 23.2L5 22L6 19.6L7 22L8.6 18.6L10.2 22L11.4 20.4L12.6 23L16 23.2H30L31.4 21L32.6 17.4L33.8 20.4L35.2 16.2L36.6 20L38 18V25.4H2Z"/>
+    <g transform="translate(3.45 .25) scale(.85)">
+      <path fill="#081B2C" d="M18.2 22.2L23 17.8L27.8 22.2L27 23.1L23 19.5L19 23.1Z"/>
+      <path fill="#C8402F" d="M19.4 22.4L23 19.2L26.6 22.4V27H19.4Z"/>
+      <path fill="#FFD27A" d="M21.4 22.6H24.6V25.4H21.4Z"/>
+    </g>
+    <rect fill="#0D3654" x="7" y="28.2" width="18" height="3" rx="1.5"/>
+    <rect fill="#8FA5B5" x="7" y="33" width="11" height="2" rx="1"/>
+  </g>
+</svg>
+</svg>
