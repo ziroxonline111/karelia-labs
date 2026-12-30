@@ -1,0 +1,37 @@
+Fasett themes - License
+
+Copyright (c) 2026 Karelia Labs. All rights reserved except as granted below.
+
+This agreement covers Fasett Cromo, Fasett Laguna, Fasett Vetro, Fasett Scia, Fasett Amore
+and Fasett Corsa. Each theme is sold separately. "The theme" means the one you bought or
+are trying.
+
+1. License
+Karelia Labs is the licensor of the theme. This agreement is between you and Karelia Labs.
+JetBrains is not a party to this agreement. JetBrains Marketplace terms apply to the transaction.
+
+The theme is a paid theme for JetBrains IDEs. A one-time purchase grants a perpetual,
+worldwide, non-exclusive, non-transferable license for one person per purchased seat to
+install and use the theme on all of that person's computers. This includes the editor color
+scheme, artwork and all future updates to the same theme that Karelia Labs releases. An
+organization must assign a separate seat to each user. A trial grants the same usage rights
+only for the trial period confirmed by JetBrains. You may keep a backup copy for your own
+licensed use.
+
+2. Restrictions
+You may not resell, share, publish or redistribute the plugin, its individual files or
+modified copies, or bypass its license checks. You may show the theme in screenshots,
+videos and live streams. Your own code and work remain yours. These restrictions do not
+limit rights granted by applicable law or by a third-party license.
+
+3. Warranty and liability
+To the extent permitted by law, the theme is provided as is, without warranties of any
+kind. Neither Karelia Labs nor JetBrains is liable for damages arising from its use to
+the extent such liability may be excluded by law. Your mandatory rights, including
+applicable consumer rights, remain unaffected.
+
+4. Third parties
+Third-party material remains subject to its own terms. Product names identify compatible
+software. The theme is independent of JetBrains and has no endorsement from JetBrains.
+
+For technical support, contact support@karelialabs.com.
